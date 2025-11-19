@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT oauth_token, oauth_token_secret, edam_shard, edam_user_id, edam_expires, edam_note_store_url, edam_web_api_url_prefix FROM evernote_tokens WHERE user_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "oauth_token",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "oauth_token_secret",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "edam_shard",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "edam_user_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "edam_expires",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "edam_note_store_url",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "edam_web_api_url_prefix",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "b583bf56cbc007dced23bf6fce331c733ba918a3862013daa868e2b436c5caff"
+}

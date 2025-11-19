@@ -1,0 +1,107 @@
+
+.account-nav {
+  background-color: var(--light-grey);
+  align-items: flex-start;
+  height: 100%;
+  width: 300px;
+  max-width: 300px;
+  padding: 64px 0px;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  bottom: 0px;
+}
+
+.content-account {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  flex: 1 0 auto;
+}
+
+a.account:link,
+a.account:visited {
+  text-decoration: none;
+  width: 100%;
+  color: black;
+  padding: 8px 24px;
+  transition: all 0.2s ease-in-out;
+}
+
+a.account.hover {
+  background-color: #7a7a7a;
+  color: white;
+  box-shadow: 1px 0 4px rgba(0,0,0, 0.3);
+}
+
+
+a.account.selected {
+  background-color: #7a7a7a;
+  color: white;
+}
+
+a.account.selected svg.account {
+  fill: white;
+}
+
+svg.account {
+  margin-top: 2px;
+}
+
+svg.account.hover {
+  fill: white;
+}
+
+.discover {
+  margin-left: 16px;
+}
+
+
+
+
+
+
+
+
+
+.w-50 {
+  width: 50%;
+}
+
+.fill {
+  flex: 1 0 auto;
+}
+
+.pt-none {
+  padding-top: 0px;
+}
+
+.mt-none {
+  margin-top: 0px;
+}
+
+.mr-16 {
+  margin-right: 16px;
+}
+
+.mt-8 {
+  margin-top: 8px;
+}
+
+.block {
+  display: block;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.rel {
+  position: relative;
+}
+
+.c-666 {
+  color: #666;
+}

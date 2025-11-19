@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" id="html" class="ez-bc">
+<head>
+  <meta charset="UTF-8">
+
+  <title>Notearama | Discover. Create. Connect.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <script src="/static/scripts/header.js?v=7"></script>
+  <script src="/static/scripts/edit-user.js?v=0"></script>
+  <script src="/static/scripts/loader.js?v=0"></script>
+  <script src="/static/scripts/account.js?v=0"></script>
+
+
+  <link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg" />
+  <link rel="icon" type="image/png" href="/static/icons/android-chrome-192x192.png" sizes="192x192" />
+  <link rel="icon" type="image/png" href="/static/icons/android-chrome-512x512.png" sizes="512x512" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon-16x16.png" sizes="16x16" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon-32x32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/static/icons/site.webmanifest" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+
+  <link rel="stylesheet" href="/static/css/fonts.css" />
+  <link rel="stylesheet" href="/static/css/loader.css?v=0" />
+  <link rel="stylesheet" href="/static/css/base.css?v=0" />
+  <link rel="stylesheet" href="/static/css/header.css?v=0" />
+  <link rel="stylesheet" href="/static/css/nav.css?v=0" />
+  <link rel="stylesheet" href="/static/css/footer-cookies.css?v=0" />
+
+  <!-- page styles and bp -->
+  <link rel="stylesheet" href="/static/css/account.css?v=0" />
+  <link rel="stylesheet" href="/static/css/profile.css?v=8" />
+  <link rel="stylesheet" href="/static/css/icons.css?v=0" />
+  <link rel="stylesheet" href="/static/css/edit-user.css?v=0" />
+
+  <link rel="stylesheet" href="/static/css/utility.css?v=0" />
+  <link rel="canonical" href="https://app.notearama.com/" />
+
+</head>
+<body id="body" class="ez03">
+  <div class="loader none" id="loader">
+    <div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  </div>
+  <header class="header-home flex max-w1920 ez03 header-shadow" id="header">
+    <div class="policy-logo-disc-div flex align-center">
+      <a href="/" class="main-logo-a pointer">
+        <img class="h-100" src="/static/images/notearama-full-trans.svg" />
+      </a>
+    </div>
+
+    <div class="user-div flex">
+      <div class="account-header">
+        <div class="account-circle-div flex">
+          <div class="account-initial no-caret">{{ user_initial }}</div>
+        </div>
+        <div class="welcome flex col">
+          <div class="hello ellipsis no-caret">Hello, {{ display_name }}</div>
+          <a href="/admins/profile/{{my_id}}" class="account-link">Account</a>
+        </div>
+      </div>
+      <button id="sign-out" class="ez02 pointer">SIGN OUT</button>
+    </div>
+  </header>
+
+  <div id="content-account" class="content-account rel">
+
+    <nav id="user-nav" class="flex col account-nav max-w1920 ez03 navbar-shadow">
+      {% if is_super %}
+      <a href="/manage-admins" id="admins" class="account pointer flex align-center fs-24">
+        <svg id="icon-admins" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/>
+        </svg>&nbsp;&nbsp;Manage Admins
+      </a>
+      {% endif %}
+      <a href="/manage-users" id="users" class="account pointer flex align-center fs-24">
+        <svg id="icon-users" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/>
+        </svg>&nbsp;&nbsp;Manage Users
+      </a>
+      <a href="/manage-submissions" id="submissions" class="account pointer flex align-center fs-24">
+        <svg id="icon-submissions" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M400-400h160v-80H400v80Zm0-120h320v-80H400v80Zm0-120h320v-80H400v80Zm-80 400q-33 0-56.5-23.5T240-320v-480q0-33 23.5-56.5T320-880h480q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H320Zm0-80h480v-480H320v480ZM160-80q-33 0-56.5-23.5T80-160v-560h80v560h560v80H160Zm160-720v480-480Z"/>
+        </svg>&nbsp;&nbsp;Manage Submissions
+      </a>
+      <a href="/manage-notebooks" id="notebooks" class="account pointer flex align-center fs-24 ">
+        <svg id="icon-notebooks" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M400-400h160v-80H400v80Zm0-120h320v-80H400v80Zm0-120h320v-80H400v80Zm-80 400q-33 0-56.5-23.5T240-320v-480q0-33 23.5-56.5T320-880h480q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H320Zm0-80h480v-480H320v480ZM160-80q-33 0-56.5-23.5T80-160v-560h80v560h560v80H160Zm160-720v480-480Z"/>
+        </svg>&nbsp;&nbsp;Manage Notebooks
+      </a>
+    </nav>
+
+
+    <form class="profile">
+      <div class="user-header-cont">
+        <h1 class="users">User Profile</h1>
+        <div class="flex">
+          <a href="/content/{{user_id_str}}" class="open-user-content">View Content</a>
+          <button id="open-user-delete" class="open-user-delete">Delete User</button>
+        </div>
+      </div>
+      <div class="users-divider"></div>
+      <h2 class="mt-none">Account Information</h2>
+      <div class="flex w-100">
+        <div class="w-100 mr-16">
+          <label class="block" for="user-id">User ID</label>
+          <input id="user-id" type="text" name="user-id" value="{{user.username}}" readonly />
+          <div id="err-username" class="errors-in flex align-center just-center"></div>
+        </div>
+
+        <div class="flex w-100">
+        <div class="w-100 mr-16">
+          <label class="block" for="role">User Type</label>
+          <select id="role" name="role" class="profile" disabled >
+            {% if user.role_id == 1 %}
+            <option value="1" selected>User</option>
+            <option value="2" >Publisher</option>
+            <option value="3" >Self-Publisher</option>
+            {% elif user.role_id == 2 %}
+            <option value="1" >User</option>
+            <option value="2" selected>Publisher</option>
+            <option value="3" >Self-Publisher</option>
+            {% else %}
+            <option value="1" >User</option>
+            <option value="2" >Publisher</option>
+            <option value="3" selected>Self-Publisher</option>
+            {% endif %}
+          </select>
+          <div id="err-role" class="errors-in flex align-center just-center"></div>
+          </div>
+
+          <div class="w-100">
+            <label class="block" for="signup-date">Signup Date</label>
+            <input id="signup-date" type="text" name="signup-date" value="{{user.created_at}}" readonly tabindex="-1" />
+            <div class="errors-in flex align-center just-center"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex w-100" >
+        <div class="w-100 mr-16">
+          <label class="block" for="email">Email</label>
+          <input id="email" class="profile" type="text" name="email" value="{{user.email}}" readonly tabindex="-1" autocomplete="off" />
+          <div id="err-email" class="errors-in flex align-center just-center"></div>
+        </div>
+
+        <div class="w-100">
+          <div class="block">Email Verified</div>
+            <select id="email-verified" name="email-verified" class="profile" disabled >
+              {% if email_verified %}
+              <option value="1">Unverified</option>
+              <option value="2" selected>Verified</option>
+              {% else %}
+              <option value="1" selected>Unverified</option>
+              <option value="2">Verified</option>
+              {% endif %}
+            </select>
+          <div id="err-verify" class="errors-in flex align-center just-center"></div>
+        </div>
+      </div>
+      
+      <h2>Personal Information</h2>
+      <div class="flex w-100" >
+        <div class="w-100 mr-16">
+          <label class="block" for="first-name">First Name</label>
+          <input id="first-name" type="text" class="profile" value="{{user.first_name}}" readonly autocomplete="given-name" />
+          <div id="err-fname" class="errors-in flex align-center just-center"></div>
+        </div>
+        <div class="w-100">
+          <label class="block" for="last-name">Last Name</label>
+          <input id="last-name" type="text" class="profile" value="{{user.last_name}}" readonly autocomplete="family-name"/>
+          <div id="err-lname" class="errors-in flex align-center just-center"></div>
+        </div>
+      </div>
+      <div class="flex w-100" >
+        <div class="w-100 mr-16">
+          <label class="block" for="phone">Phone</label>
+          <input id="phone" type="tel" class="profile" value="{{user.phone}}" placeholder="###-###-####" readonly autocomplete="tel" />
+          <div id="err-phone" class="errors-in flex align-center just-center"></div>
+        </div>
+        <div class="w-100">
+          <label class="block" for="mobile">Mobile</label>
+          <input id="mobile" type="tel" class="profile" value="{{user.mobile}}" placeholder="###-###-####" readonly />
+          <div id="err-mobile" class="errors-in flex align-center just-center"></div>
+        </div>
+      </div>
+
+      <div class="flex w-100" >
+        <div class="w-100 mr-16">
+          <label class="block" for="country">Country</label>
+          <select id="country" name="country" class="profile" data-value="{{user.country}}" autocomplete="off" disabled >
+            <option value="" class="profile c-666">-- Please select a country --</option>
+            {% for c in countries %}
+              <option class="profile" value="{{c}}"
+                  {% if c == user.country | default(value="no") %}selected{% endif %}>
+                {{c}}
+              </option>
+            {% endfor %}
+          </select>
+          <div id="err-country" class="errors-in flex align-center just-center"></div>
+        </div>
+
+        <div class="w-100">
+          <label class="block" for="state">State/Region</label>
+          {% if user.country | default(value="") | length == 0 %}
+          <select id="state" name="state" class="profile" data-value="{{user.state}}" disabled >
+            <option value="">--Please choose a country first--</option>
+          </select>
+          {% else %}
+          <select id="state" name="state" class="profile" data-value="{{user.state}}" disabled >
+          {% for s in states %}
+            <option class="profile" value="{{s}}" 
+                {% if s == user.state | default(value="no") %}selected{% endif %}>
+              {{s}}
+            </option>
+          {% endfor %}
+          </select>
+          {% endif %}
+          <div id="err-state" class="errors-in flex align-center just-center"></div>
+        </div>
+
+      </div>
+
+      <div class="flex w-100" >
+        <div class="w-50 mr-16">
+          <label class="block" for="city">City</label>
+          <input id="city" type="text" class="profile" value="{{user.city}}" readonly />
+          <div id="err-city" class="errors-in flex align-center just-center"></div>
+        </div>
+        <div class="w-50">
+          <div id="status" class="block hidden">Submission Status</div>
+          <button id="profile-edit" type="text" class="edit-profile" >Edit profile</button>
+          <div id="err-edit" class="errors-in flex align-center just-center"></div>
+        </div>
+      </div>
+
+      <div class="flex w-100 mt-24" >
+        <div class="w-50 save-cont mr-16">
+          <div class="block hidden">Hidden</div>
+          <button id="profile-save" type="text" class="submit-profile hidden" disabled >Save</button>
+          <div id="err-save" class="errors-in flex align-center just-center"></div>
+        </div>
+        <div class="w-50 reset-cont">
+          <div class="block hidden">Hidden</div>
+          <button id="profile-reset" type="text" class="reset-profile hidden" disabled >Reset profile</button>
+          <div id="err-reset" class="errors-in flex align-center just-center"></div>
+        </div>
+      </div>
+    </form>
+
+  </div>
+
+
+  <div id="confirmation-modal" class="confirmation-modal none">
+    <h2>Are you sure you want to delete this User?</h2>
+    <div class="confirmation-buttons-cont">
+      <button id="submit-deletion" class="submit-deletion">Confirm Deletion</button>
+      <button id="cancel-deletion" class="open-user-delete">Cancel</button>
+    </div>
+    <div id="err-user-delete" class="errors-in mt-16"></div>
+  </div>
+
+  <footer id="policy-footer" class="flex max-w1920 align-center">
+    <div class="policy-footer-div flex">
+      <p class="pointer-none">Copyright &copy; 2025 notearama.com. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,140 @@
+{% extends "base-account.html" %}
+
+{% block scripts %}
+  <script src="/static/scripts/header.js?v=7"></script>
+  <script src="/static/scripts/account.js?v=0"></script>
+  <script src="/static/scripts/submissions.js?v=2"></script>
+  <script src="/static/scripts/enex-upload.js?v=1"></script>
+{% endblock scripts %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="/static/css/submissions.css?v=0" />
+  <link rel="stylesheet" href="/static/css/loader.css?v=0" />
+  <link rel="stylesheet" href="/static/css/enex-upload.css?v=1" />
+{% endblock extra_css %}
+
+{% block content %}
+
+    <div class="cont-cont flex col just-center align-center">
+      <div class="submission-cont flex just-sb">
+        <h1 class="submissions">Submissions</h1>
+        {% if not is_valid_email %}
+        <button class="not-valid">Please verify your email</button>
+        {% elif not is_valid_name %}
+        <button class="not-valid">Please update your name</button>
+        {% else %}
+        <div class="submission-buttons">
+          <button id="submit-oauth" class="submissions">Submit Notebooks</button>
+          <button id="upload-enex" class="submissions">Upload Notebook</button>
+        </div>
+        {% endif %}
+      </div>
+      <div class="submissions-divider"></div>
+      <div class="submissions-list-section">
+        <div role="rowgroup" class="submissions-header">
+          <div role="row" class="submission-header-row">
+            <div role="columnheader" class="submission-header">Title</div>
+            <div role="columnheader" class="submission-header">Number of Notes</div>
+            <div role="columnheader" class="submission-header-status">Status</div>
+          </div>
+        </div>
+        <ul class="submissions-list-cont">
+          {% for current_submission in current_submissions %}
+            <li class="submissions-current">
+              <div class="submission-box">{{current_submission.title}}</div>
+              <div class="submission-box">{{current_submission.total_notes}}</div>
+              <div class="submissions-pending">Pending</div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div id="oauth-options" class="oauth-options none">
+      <h2 class="submissions">Choose a content provider</h2>
+      <ul class="submissions">
+        <li class="submissions"><a href="/oauth/evernote/start" class="oauth-subs flex align-center just-center"><img src="/static/icons/evernote-elephant.svg" class="h-g oauth"/><p>Continue with Evernote</p></a></li>
+      </ul>
+    </div>
+
+    {% if return_list %}
+    <div id="notebooks-list" class="notebooks-list flex col align-center just-center" data-offset="0">
+      <h2 class="submissions-list-prompt">Select notebooks for submission</h2>
+      <h3 class="submissions">remaining:&nbsp;<span id="remaining" class="remaining">{{remaining}}</span></h3>
+        <ul id="submit-ul" class="submissions-list-frame">
+          {% if notebooks | length > 0 %}
+            {% for notebook in notebooks %}
+              {% if loop.index == 1 %}
+                <li class="submissions-list first"
+                    data-guid="{{ notebook.guid }}"
+                    data-created="{{ notebook.platform_created }}"
+                    data-updated="{{ notebook.platform_updated }}">
+                  {{ notebook.name }}
+                </li>
+              {% else %}
+                <li class="submissions-list"
+                    data-guid="{{ notebook.guid }}"
+                    data-created="{{ notebook.platform_created }}"
+                    data-updated="{{ notebook.platform_updated }}">
+                  {{ notebook.name }}
+                </li>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            <li class="submissions-list first disabled">
+              No valid candidates found for submission.
+            </li>
+          {% endif %}
+        </ul>
+        {% if notebooks | length > 0 %}
+        <button id="submit-notebooks" class="send">Submit</button>
+        {% else %}
+        <button id="close-menu" class="send">Close Menu</button>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- ENEX Upload Modal -->
+    <div id="enex-upload-modal" class="enex-modal">
+        <div class="enex-modal-content">
+            <div class="enex-modal-header">
+                <h3>Upload Evernote Notebook (.enex)</h3>
+                <button id="close-enex-modal" class="enex-close">&times;</button>
+            </div>
+            <div class="enex-modal-body">
+                <form id="enex-upload-form" enctype="multipart/form-data">
+                    <div class="enex-file-input">
+                        <input type="file" id="enex-file" name="enex_file" accept=".enex" required>
+                        <label for="enex-file" class="enex-file-label">
+                            <span class="enex-file-text">Choose .enex file</span>
+                            <span class="enex-file-button">Browse</span>
+                        </label>
+                    </div>
+                    <div class="enex-upload-info">
+                        <p>Upload an Evernote export file (.enex) to import notebooks and notes.</p>
+                        <p>Maximum file size: 500MB</p>
+                    </div>
+                    <div class="enex-upload-progress">
+                        <div class="enex-progress-bar">
+                            <div class="enex-progress-fill"></div>
+                        </div>
+                        <p class="enex-progress-text">Processing your ENEX file...</p>
+                    </div>
+                    <div class="enex-modal-actions">
+                        <button type="button" id="cancel-enex-upload" class="enex-cancel">Cancel</button>
+                        <button type="submit" id="submit-enex-upload" class="enex-submit">Upload</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ENEX Imports Status -->
+    <div id="enex-imports-section" class="enex-imports-section">
+        <h3>Recent ENEX Imports</h3>
+        <div id="enex-imports-list">
+            <!-- Populated by JavaScript -->
+        </div>
+    </div>
+
+{% endblock content %}

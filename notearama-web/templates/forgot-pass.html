@@ -1,0 +1,38 @@
+{% extends "base-auth.html" %}
+
+{% block scripts %}
+  <script src="/static/scripts/loader.js?v=0"></script>
+  <script src="/static/scripts/forgot-pass.js?v=1" defer></script>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+{% endblock scripts %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="/static/css/forgot-pass.css?v=2" />
+{% endblock extra_css %}
+
+{% block title %}Notearama | Reset Password.{% endblock title %}
+
+{% block content %}
+  <div class="forgot flex flex-col align-center">
+    <div class="h-72 flex col just-center">
+      <a href="/" class="w-fit h-fit pointer">
+        <img class="h-64" src="/static/images/notearama-full-trans.svg" />
+      </a>
+    </div>
+    <p class="mt-24">Please enter the email address for your Notearama account.</p>
+    <p>You will receive an email which will allow you to reset your password.</p>
+    <form class="forgot flex col align-center">
+      <div class="rel w-100 flex col just-center align-center">
+        <input type="email" id="email" name="email" class="forgot" placeholder=" " />
+        <label for="email" class="forgot">Email</label>
+        <div id="err-email" class="forgot-err flex align-center just-center"></div>
+      </div>
+      <div class="g-recaptcha" data-sitekey={{sitekey}} data-callback="enableSubmit"></div>
+      <button type="submit" id="forgot-submit" class="forgot flex align-center just-center pointer" disabled>
+        <svg id="mail-ico" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f" class="mail-ico"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"/></svg>
+        <p>Send Password Reset</p>
+      </button>
+    </form>
+    <a href="/login" class="forgot">Back to Login</a>
+  </div>
+{% endblock content %}

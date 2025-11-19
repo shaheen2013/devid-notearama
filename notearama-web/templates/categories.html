@@ -1,0 +1,25 @@
+{% extends "base-app.html" %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="/static/css/featured.css?v=0" />
+{% endblock extra_css %}
+
+{% block content %}
+    <div class="featured-section">
+      {% if categories %}
+        <div class="notebooks-grid">
+          {% for category in categories %}
+            <div class="notebook-card">
+              <h3 class="notebook-title">{{ category.name }}</h3>
+              <div class="notebook-meta">
+                <span class="notebook-notes">{{ category.count }} notebooks</span>
+              </div>
+              <a href="/categories/{{ category.slug }}" class="notebook-link">View Category</a>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="no-notebooks">No categories available at this time.</p>
+      {% endif %}
+    </div>
+{% endblock content %}

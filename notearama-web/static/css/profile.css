@@ -1,0 +1,635 @@
+
+.profile-nav {
+  background-color: var(--light-grey);
+  align-items: flex-start;
+  height: 100%;
+  width: 300px;
+  max-width: 300px;
+  padding: 64px 0px;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  bottom: 0px;
+}
+
+.content-profile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  flex: 1 0 auto;
+}
+
+a.profile:link,
+a.profile:visited {
+  text-decoration: none;
+  width: 100%;
+  color: black;
+  padding: 8px 24px;
+  transition: all 0.2s ease-in-out;
+}
+
+a.profile:hover {
+  background-color: #7a7a7a;
+  color: white;
+  box-shadow: 1px 0 4px rgba(0,0,0, 0.3);
+}
+
+a.profile.selected {
+  background-color: #7a7a7a;
+  color: white;
+}
+
+.discover {
+  margin-left: 16px;
+}
+
+
+
+.w-50 {
+  width: 50%;
+}
+
+.fill {
+  flex: 1 0 auto;
+}
+
+form.profile {
+  padding: 64px;
+  padding-right: 364px;
+  width: 100%;
+  /* display: flex;
+  flex-direction: column; */
+  position: absolute;
+  top: 0px;
+  left: 300px;
+  bottom: 0px;
+  right: 0px;
+  /* margin-left: 300px; */
+}
+
+input[readonly] {
+  background-color: #f0f0f0;
+  border: 2px solid #ccc;
+  color: #666;
+  margin-top: 8px;
+  pointer-events: none;
+  cursor: default;
+  font-weight: 600;
+  height: 40px;
+  width: 100%;
+  border-radius: 6px;
+  margin-top: 8px;
+  padding-left: 16px;
+  padding-top: 2px;
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+input.profile {
+  height: 40px;
+  width: 100%;
+  border: 2px solid black;
+  border-radius: 6px;
+  margin-top: 8px;
+  padding-left: 16px;
+  padding-top: 2px;
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+input.profile:hover {
+  background-color: #f0f0f0;
+}
+
+input.profile:focus {
+  border: 2px solid rgb(84, 201, 84);
+}
+
+input.profile:hover:focus {
+  background-color: white;
+}
+
+.pt-none {
+  padding-top: 0px;
+}
+
+.mt-none {
+  margin-top: 0px;
+}
+
+.mr-16 {
+  margin-right: 16px;
+}
+
+.mt-8 {
+  margin-top: 8px;
+}
+
+.block {
+  display: block;
+}
+
+div.errors-in {
+  min-height: 28px;
+  color: red;
+  font-size: 14px;
+}
+
+button.verify-email {
+  height: 40px;
+  width: 100%;
+  border: 1px solid rgb(247, 74, 74);
+  border-radius: 6px;
+  color: rgb(247, 74, 74);
+  background-color: white;
+  font-size: 20px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+button.verify-email:hover {
+  color: white;
+  background-color: rgb(247, 74, 74);
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.rel {
+  position: relative;
+}
+
+button.email-verified {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  height: 40px;
+  width: 100%;
+  border: 2px solid rgb(84, 201, 84);
+  border-radius: 6px;
+  background-color: white;
+  color: white;
+  margin-top: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+button.verification-sent {
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  height: 40px;
+  width: 100%;
+  border: 1px solid rgb(247, 74, 74);
+  border-radius: 6px;
+  background-color: rgb(247, 74, 74);
+  color: white;
+  margin-top: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+a.mailto {
+  text-decoration: none;
+  color: #096a2e;
+}
+
+div.inform {
+  min-height: 28px;
+  color: black;
+  font-size: 12px;
+}
+
+input.profile[readonly] {
+  background-color: #f0f0f0;
+  border: 2px solid #ccc;
+  color: #666;
+  margin-top: 8px;
+  pointer-events: none;
+  cursor: default;
+  font-weight: 600;
+  height: 40px;
+  width: 100%;
+  border-radius: 6px;
+  margin-top: 8px;
+  padding-left: 16px;
+  padding-top: 2px;
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+select.profile {
+  background-color: white;
+  height: 40px;
+  width: 100%;
+  border: 2px solid black;
+  border-radius: 6px;
+  margin-top: 8px;
+  padding-left: 16px;
+  padding-top: 2px;
+  font-size: 18px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+select.profile:hover {
+  background-color: #f0f0f0;
+}
+
+select.profile:focus {
+  background-color: #f0f0f0;
+}
+
+select.profile[disabled] {
+  background-color: #f0f0f0;
+  border: 2px solid #ccc;
+  color: #666;
+  margin-top: 8px;
+  pointer-events: none;
+  cursor: default;
+  font-weight: 600;
+  height: 40px;
+  width: 100%;
+  border-radius: 6px;
+  margin-top: 8px;
+  padding-left: 16px;
+  padding-top: 2px;
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+option.profile {
+  background-color: white;
+}
+
+.c-666 {
+  color: #666;
+}
+
+button.edit-profile {
+  height: 40px;
+  width: 100%;
+  border: 2px solid rgb(84, 201, 84);
+  border-radius: 6px;
+  color: rgb(84, 201, 84);
+  background-color: white;
+  font-size: 20px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+button.edit-profile:hover {
+  border-radius: 6px;
+  color: white;
+  background-color: rgb(84, 201, 84);
+}
+
+button.edit-profile.editing {
+  pointer-events: none;
+  border: 2px solid #666;
+  background-color: #666;
+  color: white;
+}
+
+
+
+
+/* button.edit-profile.editing {
+  pointer-events: none;
+
+  border: 2px solid #666;
+  border-radius: 6px;
+  background-image: linear-gradient(135deg,
+     #ccc, white, #ccc, 
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc,
+     #ccc, white, #ccc, #ccc
+     );
+  background-size: 800% 200%;
+  color: #666;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  animation: gradient-sweep 180s infinite linear;
+} */
+
+/* button.edit-profile.editing:hover {
+  border-color: #666;
+  background-color: white;
+} */
+
+button.edit-profile.sending {
+  pointer-events: none;
+
+
+  border: 2px solid rgb(84, 201, 84);
+  border-radius: 6px;
+  background-image: linear-gradient(135deg,
+     rgb(84, 201, 84), white, rgb(84, 201, 84), 
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84),
+     rgb(84, 201, 84), white, rgb(84, 201, 84), rgb(84, 201, 84)
+     );
+  background-size: 800% 200%;
+  color: #096a2e;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  animation: gradient-sweep 180s infinite linear;
+}
+
+/* button.edit-profile.sending:hover {
+  border-color: rgb(247, 74, 74);
+  background-color: white;
+} */
+
+button.edit-profile.failure {
+  pointer-events: none;
+  border: 2px solid rgb(247, 74, 74);
+  background-color: rgb(247, 74, 74);
+  color: white;
+}
+
+button.edit-profile.success {
+  pointer-events: none;
+  border: 2px solid rgb(84, 201, 84);
+  background-color: rgb(84, 201, 84);
+  color: white;
+}
+
+/* button.edit-profile.failure {
+  pointer-events: none;
+
+
+  border: 2px solid rgb(247, 74, 74);
+  border-radius: 6px;
+  background-image: linear-gradient(135deg,
+     rgb(247, 74, 74), white, rgb(247, 74, 74), 
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74),
+     rgb(247, 74, 74), white, rgb(247, 74, 74), rgb(247, 74, 74)
+     );
+  background-size: 800% 200%;
+  color: white;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  animation: gradient-sweep 180s infinite linear;
+} */
+
+button.submit-profile {
+  position: relative;
+  height: 40px;
+  width: 256px;
+  border: 2px solid rgb(84, 201, 84);
+  border-radius: 6px;
+  background-color: rgb(84, 201, 84);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  opacity: 0;
+}
+
+button.submit-profile:hover {
+  border-color: rgb(64, 168, 64);
+  background-color: rgb(64, 168, 64);
+}
+
+button.reset-profile {
+  height: 40px;
+  width: 256px; 
+  border: 2px solid rgb(247, 74, 74);
+  border-radius: 6px;
+  background-color: rgb(247, 74, 74);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  opacity: 0;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+button.reset-profile:hover {
+  border-color: rgb(209, 48, 48);
+  background-color: rgb(209, 48, 48);
+}
+
+div.save-cont {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  height: 40px;
+}
+
+div.reset-cont {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  padding: 0px;
+}
+
+
+button[disabled] {
+  cursor: not-allowed;
+}
+
+button.submit-profile[disabled]:hover {
+  border-color: rgb(84, 201, 84);
+}
+
+button.reset-profile[disabled] {
+  background-color: #f0f0f0;
+  border: 2px solid #ccc;
+  color: #666;
+}
+
+
+@keyframes gradient-sweep {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

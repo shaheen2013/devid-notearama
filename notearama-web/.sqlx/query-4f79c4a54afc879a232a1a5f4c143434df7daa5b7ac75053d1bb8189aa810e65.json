@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET email_verified = $1, updated_at = $2 WHERE email = $3;",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bool",
+        "Timestamp",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4f79c4a54afc879a232a1a5f4c143434df7daa5b7ac75053d1bb8189aa810e65"
+}

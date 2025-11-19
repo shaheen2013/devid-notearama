@@ -1,0 +1,67 @@
+button.open-admin-delete {
+  font-size: 18px;
+  background-color: #C41E3A;
+  color: white;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+button.open-admin-delete:hover {
+  background-color: #99162c;
+}
+
+button.submit-deletion {
+  font-size: 18px;
+  background-color: #096a2e;
+  color: white;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  margin-top: 8px;
+  margin-right: 32px;
+  transition: all 0.2s ease-in-out;
+}
+
+button.submit-deletion:hover {
+  background-color: #064b20;
+}
+
+.confirmation-modal {
+  width: 600px;
+  padding: 32px;
+
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+  background-color: white;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-disabled {
+  cursor: not-allowed;
+  background-color: #ccc;
+  color: white;
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  font-size: 18px;
+  margin-top: 8px;
+}

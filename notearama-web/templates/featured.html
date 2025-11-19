@@ -1,0 +1,79 @@
+{% extends "base-app.html" %}
+
+{% block scripts %}
+  <script type="module" src="/static/scripts/auth.js?v=2"></script>
+  <script type="module" src="/static/scripts/header.js?v=6"></script>
+  <script type="module" src="/static/scripts/notebook-modal.js?v=1"></script>
+{% endblock scripts %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="/static/css/featured.css?v=0" />
+  <link rel="stylesheet" href="/static/css/notebook-modal.css?v=0" />
+{% endblock extra_css %}
+
+{% block content %}
+    <div class="featured-section">
+      {% if featured_notebooks %}
+        <div class="notebooks-grid">
+          {% for notebook in featured_notebooks %}
+            <div class="notebook-card">
+              <h3 class="notebook-title">
+                {% if notebook.title %}
+                  {{ notebook.title }}
+                {% else %}
+                  Untitled Notebook
+                {% endif %}
+              </h3>
+              <div class="notebook-meta">
+                {% if notebook.category_str %}
+                  <span class="notebook-category">{{ notebook.category_str }}</span>
+                {% endif %}
+                {% if notebook.total_notes %}
+                  <span class="notebook-notes">{{ notebook.total_notes }} notes</span>
+                {% endif %}
+                {% if notebook.views %}
+                  <span class="notebook-views">{{ notebook.views }} views</span>
+                {% endif %}
+                {% if notebook.rating_formatted %}
+                  <span class="notebook-rating">★ {{ notebook.rating_formatted }}</span>
+                {% endif %}
+              </div>
+              {% if notebook.id %}
+                <button class="notebook-link modal-trigger" data-notebook-id="{{ notebook.id }}">View Notebook</button>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="no-notebooks">No featured notebooks available at this time.</p>
+      {% endif %}
+    </div>
+
+    <!-- Notebook Modal -->
+    <div id="notebook-modal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-notebook-title">Notebook Title</h2>
+          <button class="modal-close" id="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="notebook-info">
+            <div class="notebook-meta-modal">
+              <span id="modal-category" class="notebook-category"></span>
+              <span id="modal-notes-count" class="notebook-notes"></span>
+              <span id="modal-views" class="notebook-views"></span>
+              <span id="modal-rating" class="notebook-rating"></span>
+            </div>
+          </div>
+          <div class="notes-container">
+            <div class="notes-list" id="notes-list">
+              <!-- Notes will be loaded here -->
+            </div>
+            <div class="note-content" id="note-content">
+              <!-- Selected note content will be displayed here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock content %}

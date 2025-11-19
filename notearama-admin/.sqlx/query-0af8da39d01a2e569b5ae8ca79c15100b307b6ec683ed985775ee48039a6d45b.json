@@ -1,0 +1,118 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT \n     s.id AS submission_id,\n     s.user_id,\n     s.title AS submission_title,\n     s.total_notes,\n     s.created_at AS submission_created_at,\n     s.updated_at AS submission_updated_at,\n     s.submitted_at,\n     COALESCE(sn.id, '00000000-0000-0000-0000-000000000000'::uuid) AS id,\n     COALESCE(sn.notebook_id, s.id) AS notebook_id,\n     COALESCE(sn.title, '') AS title,\n     COALESCE(sn.content, '') AS content,\n     COALESCE(sn.snippet, '') AS snippet,\n     COALESCE(sn.css_file_url, '') AS css_file_url,\n     COALESCE(sn.css_file_hash, '') AS css_file_hash,\n     COALESCE(sn.note_url, '') AS note_url,\n     COALESCE(sn.created_at, s.created_at) AS created_at,\n     COALESCE(sn.updated_at, s.updated_at) AS updated_at\n      FROM submissions s\n      LEFT JOIN submitted_notes sn ON sn.notebook_id = s.id\n      WHERE s.id = $1\n      ORDER BY s.submitted_at ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "submission_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "submission_title",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "total_notes",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 4,
+        "name": "submission_created_at",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 5,
+        "name": "submission_updated_at",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 6,
+        "name": "submitted_at",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 7,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "notebook_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 9,
+        "name": "title",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "content",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "snippet",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "css_file_url",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "css_file_hash",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 14,
+        "name": "note_url",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 15,
+        "name": "created_at",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 16,
+        "name": "updated_at",
+        "type_info": "Timestamp"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "0af8da39d01a2e569b5ae8ca79c15100b307b6ec683ed985775ee48039a6d45b"
+}

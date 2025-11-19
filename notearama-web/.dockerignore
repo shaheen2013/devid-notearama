@@ -1,0 +1,40 @@
+# Rust build artifacts
+target/
+Cargo.lock
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Logs
+*.log
+
+# Environment files (except .env.example)
+.env
+.env.local
+.env.production
+
+# Documentation
+README.md
+*.md
+
+# Tests
+tests/
+
+# Docker files (except the one we're using)
+Dockerfile*
+docker-compose*.yml
+
+# Temporary files
+*.tmp
+*.temp

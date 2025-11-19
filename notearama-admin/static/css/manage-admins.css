@@ -1,0 +1,143 @@
+a.admins:link,
+a.admins:visited {
+  text-decoration: none;
+  color: black;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+div.admin-header-cont {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+button.create-admin {
+  font-size: 18px;
+  background-color: #096a2e;
+  color: white;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+button.create-admin:hover {
+  background-color: #085726;
+}
+
+
+ul.admins-cont {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-left: 16px;
+  max-height: 1024px;
+  overflow-y: auto;
+}
+
+li.admins-list-item {
+  display: flex;
+  justify-content: center;
+  background-color: #eee;
+  cursor: pointer;
+}
+
+li.admins-list-item:hover {
+  background-color: #ddd;
+}
+
+
+h1.admins {
+  margin: 0px;
+  margin-bottom: 8px;
+  font-size: 32px;
+}
+
+div.admins-divider {
+  width: 100%;
+  height: 2px;
+  background-color: #ccc;
+}
+
+div.admins-header-items {
+  margin: 0px;
+  padding-left: 16px;
+  width: 16%;
+}
+
+div.admins-header-items-email {
+  margin: 0px;
+  padding-left: 16px;
+  width: 20%;
+}
+
+
+div.admins-list {
+  margin-left: 328px;
+  display: flex;
+  flex-direction: column;
+  padding: 64px 32px;
+}
+
+div.admins-header-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+div.admins-header {
+  margin: 16px 0px;
+  width: 100%;
+  font-size: 22px;
+  font-weight: 600;
+  padding-left: 16px;
+}
+
+div.admin-col {
+  width: 16%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  pointer-events: none;
+}
+
+div.admin-col-email {
+  width: 20%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  pointer-events: none;
+}
+
+.admin-border-right {
+  border-right: 1px solid #ccc;
+}
+
+.admin-border-bottom {
+  border-bottom: 1px solid #ccc;
+}
+
+
+
+
+
+
+
+
+
+
+/* // #[derive(Debug, Serialize, Deserialize)] // Deserialize for SQLx, Serialize for Tera.
+// pub struct QueryManageAdmins {
+//   pub email: Option<String>,
+//   pub role_id: Option<i64>,
+//   pub first_name: Option<String>,
+//   pub last_name: Option<String>,
+//   pub mobile: Option<String>,
+//   pub created_at: Option<NaiveDateTime>,
+//   pub updated_at: Option<NaiveDateTime>,
+// } */

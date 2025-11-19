@@ -1,0 +1,92 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT * FROM notebooks ORDER BY views DESC NULLS LAST, created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "category",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "featured",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "views",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "rating",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 6,
+        "name": "title",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "notebook_url",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "total_notes",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 9,
+        "name": "platform_created_at",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 10,
+        "name": "platform_updated_at",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 11,
+        "name": "created_at",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 12,
+        "name": "updated_at",
+        "type_info": "Timestamp"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "3efa4b9316b88477ce8815a7015c31a4c19b0dbdeacdb8a62be0f9ccab0e9d74"
+}

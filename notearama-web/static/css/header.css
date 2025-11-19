@@ -1,0 +1,448 @@
+.header-home {
+  width: 100%;
+  background-color: var(--header);
+  border: 1px solid var(--header);
+  position: sticky;
+  top: 0px;
+  z-index: 1;
+}
+
+.search-bar-form {
+  border-radius: 24px;
+  height: 48px;
+  width: 504px;
+  position: relative;
+  padding: 4px;
+  background-color: var(--searchbar);
+  box-shadow: var(--shadow-search);
+}
+
+#search-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding-left: 16px;
+  padding-top: 3px;
+  border-radius: 22px;
+  background-color: var(--searchbar);
+  border: none;
+  line-height: 1.15;
+  font-size: 18px;
+  padding: 2px 4px 2px 16px;
+  color: var(--search-text);
+}
+
+#search-bar::placeholder {
+  color: var(--active-grey);
+  font-family: 'Exo 2';
+  line-height: 1.15;
+}
+
+.search-butt {
+  border: 2px solid var(--search-button);
+  background-color: var(--search-button);
+  border-radius: 50%;
+  height: 36px;
+  width: 36px;
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.search-butt-hover {
+  background-color: var(--active-grey);
+  border: 2px solid var(--active-grey);
+}
+
+.search-butt-focus {
+  background-color: var(--active-grey);
+  border: 2px solid var(--active-grey);
+}
+
+.search-icon {
+  stroke: var(--search-icon);
+  stroke-width: 3px;
+}
+
+.user-div {
+  justify-content: space-between;
+  align-items: center;
+  width: 368px;
+}
+
+.account-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 168px;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: normal;
+  color: var(--nav-link);
+  border-radius: 20px;
+}
+
+.account-circle-div {
+  justify-content: center;
+  align-items: center;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 20px;
+  padding: 0px;
+  height: 40px;
+  width: 40px;
+}
+
+.account-initial {
+  color: #eeeeee;
+  font-size: 20px;
+}
+
+.account-circle {
+  fill: #dadada;
+}
+
+.hello {
+  width: 120px;
+  color: #eeeeee;
+}
+
+a.account-link {
+  color: #eeeeee;
+}
+
+
+a.login {
+  padding: 4px 16px;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  width: 120px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--nav-link-selected);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+a.login:hover {
+  background-color: #B5D2C0;
+  color: #1f1f1f;
+}
+
+#sign-up-out {
+  padding: 4px 16px;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  width: 120px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #eeeeee;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#sign-up-out:hover {
+  background-color: #7CAB4B;
+}
+
+#sign-out {
+  padding: 4px 2px 4px 2px;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  width: 140px;
+  font-size: 18px;
+  justify-content: space-evenly;
+  font-weight: 700;
+  background-color: var(--accent);
+  color: #eeeeee;
+}
+
+#sign-out:hover {
+  background-color: #7CAB4B;
+}
+
+.theme-pos {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+}
+
+
+/* CURRATED */
+
+.policy-disc-menu-div {
+  position: relative;
+  color: #e6e6e6;
+  font-size: 20px;
+  padding-top: 8px;
+}
+
+.policy-disc-menu-div:hover {
+  color: var(--primary);
+}
+
+.policy-disc-menu {
+  visibility: hidden;
+  position: absolute;
+  padding: 8px 0 10px 0;
+  top: 34px;
+  height: fit-content;
+  width: 200px;
+  background-color: white;
+  border: 1px solid #e6e6e6;
+  border-radius: 5px;
+  z-index: 3;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+}
+
+.policy-disc-menu-div:hover .policy-disc-menu {
+  visibility: visible;
+}
+
+.policy-disc-li {
+  padding: 2px 24px;
+}
+
+.policy-disc-li:hover {
+  background-color: #e6e6e6;
+}
+
+a.policy-disc-links:link,
+a.policy-disc-links:visited {
+  text-decoration: none;
+  width: 100%;
+  font-size: 16px;
+}
+
+a.policy-disc-links:hover {
+  background-color: #e6e6e6;
+}
+
+
+
+
+/* MODES */
+
+#theme {
+  width: fit-content;
+  height: 60px;
+  background-color: transparent;
+  border: none;
+  position: relative;
+}
+
+.dark-mode-div {
+  height: 100%;
+  width: 100%;
+  visibility: hidden;
+  z-index: 10;
+  justify-content: flex-end;
+}
+
+.position-moon {
+  height: 100%;
+  width: 8px;
+  position: relative;
+}
+
+.moon {
+  height: 8px;
+  width: 8px;
+  position: absolute;
+  top: 16px;
+  left: 0px;
+}
+
+.moon-path {
+  fill: #eeeeee;
+  transition: fill 0.2s ease-in-out;
+}
+
+.dark-mode-path {
+  fill: #eeeeee;
+}
+
+.light-mode-div {
+  height: 100%;
+  width: 100%;
+  visibility: hidden;
+  justify-content: flex-end;
+}
+
+#light-mode {
+  height: 22px;
+  width: 22px;
+  fill: var(--header);
+}
+
+.position-sun {
+  height: 100%;
+  width: 10px;
+  position: relative;
+}
+
+#sun {
+  height: 10px;
+  width: 10px;
+  position: absolute;
+  top: 16px;
+  left: 0px;
+}
+
+.sun-path {
+  fill: #d1d1d1;
+  transition: fill 0.2s ease-in-out;
+}
+
+.light-mode-path {
+  fill: #d1d1d1;
+}
+
+#dark-mode {
+  height: 22px;
+  width: 22px;
+}
+
+
+
+
+
+
+
+
+
+/******************************* BREAK POINTS ********************************/
+
+@media (min-width: 320px) {
+
+}
+
+@media (min-width: 640px) {
+  
+}
+
+@media (min-width: 768px) {
+  
+}
+
+@media (min-width: 1024px) {
+  .header-home {
+    height: 80px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 16px;
+    flex-shrink: 0;
+  }
+
+  .main-logo-a {
+    height: 56px;
+  }
+
+  .search-bar-form {
+    height: 44px;
+    width: 504px;
+  }
+
+  #search-bar {
+    color: var(--nav-link-selected);
+  }
+
+  #search-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .account-button-div {
+    height: 40px;
+  }
+
+  #account-button {
+    height: 40px;
+  }
+
+  .account-circle {
+    height: 36px;
+    width: 36px;
+  }
+
+  #account-menu {
+    top: 40px;
+    right: 40px;
+    width: 100px;
+    border-radius: 6px;
+  }
+
+  .auth-modal-na {
+    height: 72px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .full-page-wrap {
+    flex-direction: column;
+  }
+
+  .header-home {
+    height: 80px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 16px;
+  }
+
+  .main-logo-a {
+    height: 56px;
+  }
+
+  .search-bar-form {
+    height: 44px;
+    width: 504px;
+  }
+
+  #search-bar {
+    color: var(--nav-link-selected);
+  }
+
+  #search-bar::placeholder {
+    font-size: 18px;
+  }
+
+  #search-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .account-button-div {
+    height: 40px;
+  }
+
+  #account-button {
+    height: 40px;
+  }
+
+  .account-circle {
+    height: 36px;
+    width: 36px;
+  }
+
+  #account-menu {
+    top: 40px;
+    right: 40px;
+    width: 100px;
+    border-radius: 6px;
+  }
+
+  .auth-modal-na {
+    height: 72px;
+  }
+}

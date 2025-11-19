@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" id="html" class="ez-bc">
+<head>
+  <meta charset="UTF-8">
+
+  <title>Notearama | Discover. Create. Connect.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <script src="/static/scripts/header.js?v=0"></script>
+  <script src="/static/scripts/manage-submissions.js?v=0"></script>
+  <script src="/static/scripts/review-submission.js?v=0"></script>
+  <script src="/static/scripts/loader.js?v=0"></script>
+  <script src="/static/scripts/account.js?v=1"></script>
+
+
+  <link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg" />
+  <link rel="icon" type="image/png" href="/static/icons/android-chrome-192x192.png" sizes="192x192" />
+  <link rel="icon" type="image/png" href="/static/icons/android-chrome-512x512.png" sizes="512x512" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon-16x16.png" sizes="16x16" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon-32x32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/static/icons/site.webmanifest" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+
+  <link rel="stylesheet" href="/static/css/fonts.css" />
+  <link rel="stylesheet" href="/static/css/loader.css?v=0" />
+  <link rel="stylesheet" href="/static/css/base.css?v=0" />
+  <link rel="stylesheet" href="/static/css/header.css?v=0" />
+  <link rel="stylesheet" href="/static/css/nav.css?v=0" />
+  <link rel="stylesheet" href="/static/css/footer-cookies.css?v=0" />
+
+  <!-- page styles and bp -->
+  <link rel="stylesheet" href="/static/css/account.css?v=0" />
+  <link rel="stylesheet" href="/static/css/profile.css?v=8" />
+  <link rel="stylesheet" href="/static/css/icons.css?v=0" />
+  <link rel="stylesheet" href="/static/css/manage-submissions.css?v=0" />
+  <link rel="stylesheet" href="/static/css/submission.css?v=0" />
+  <link rel="stylesheet" href="/static/css/evernote.css?v=0" />
+  <link rel="stylesheet" href="/static/css/edit-notebook.css?v=0" />
+
+  <link rel="stylesheet" href="/static/css/utility.css?v=0" />
+  {% if note_to_render.css_file_url %}
+  <link rel="stylesheet" integrity="{{note_to_render.css_file_hash }}" href="{{note_to_render.css_file_url }}" />
+  {% endif %}
+  <link rel="canonical" href="https://app.notearama.com/" />
+
+</head>
+<body id="body" class="ez03">
+  <div class="loader none" id="loader">
+    <div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  </div>
+  <header class="header-home flex max-w1920 ez03 header-shadow" id="header">
+    <div class="policy-logo-disc-div flex align-center">
+      <a href="/" class="main-logo-a pointer">
+        <img class="h-100" src="/static/images/notearama-full-trans.svg" />
+      </a>
+    </div>
+
+    <div class="user-div flex">
+      <div class="account-header">
+        <div class="account-circle-div flex">
+          <div class="account-initial no-caret">{{ user_initial }}</div>
+        </div>
+        <div class="welcome flex col">
+          <div class="hello ellipsis no-caret">Hello, {{ display_name }}</div>
+          <a href="/admins/profile/{{my_id}}" class="account-link">Account</a>
+        </div>
+      </div>
+      <button id="sign-out" class="ez02 pointer">SIGN OUT</button>
+    </div>
+  </header>
+
+  <div id="content-account" class="content-account rel">
+
+    <nav id="user-nav" class="flex col account-nav max-w1920 ez03 navbar-shadow">
+      {% if is_super %}
+      <a href="/manage-admins" id="admins" class="account pointer flex align-center fs-24">
+        <svg id="icon-admins" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/>
+        </svg>&nbsp;&nbsp;Manage Admins
+      </a>
+      {% endif %}
+      <a href="/manage-users" id="users" class="account pointer flex align-center fs-24">
+        <svg id="icon-users" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/>
+        </svg>&nbsp;&nbsp;Manage Users
+      </a>
+      <a href="/manage-submissions" id="submissions" class="account pointer flex align-center fs-24 ">
+        <svg id="icon-submissions" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M400-400h160v-80H400v80Zm0-120h320v-80H400v80Zm0-120h320v-80H400v80Zm-80 400q-33 0-56.5-23.5T240-320v-480q0-33 23.5-56.5T320-880h480q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H320Zm0-80h480v-480H320v480ZM160-80q-33 0-56.5-23.5T80-160v-560h80v560h560v80H160Zm160-720v480-480Z"/>
+        </svg>&nbsp;&nbsp;Manage Submissions
+      </a>
+      <a href="/manage-notebooks" id="notebooks" class="account pointer flex align-center fs-24">
+        <svg id="icon-notebooks" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M400-400h160v-80H400v80Zm0-120h320v-80H400v80Zm0-120h320v-80H400v80Zm-80 400q-33 0-56.5-23.5T240-320v-480q0-33 23.5-56.5T320-880h480q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H320Zm0-80h480v-480H320v480ZM160-80q-33 0-56.5-23.5T80-160v-560h80v560h560v80H160Zm160-720v480-480Z"/>
+        </svg>&nbsp;&nbsp;Manage Notebooks
+      </a>
+    </nav>
+
+    <div class="submission-cont">
+      <div class="submission-header">
+
+        <div class="submission-header-item">
+          <div class="submission-header-label">Publisher Email:</div>
+          <div class="submission-header-value">{{publisher.email}}</div>
+        </div>
+
+        <div class="submission-header-item">
+          <div class="submission-header-label">Publisher Name:</div>
+          <div class="submission-header-value">{{publisher.first_name}}&nbsp;{{publisher.last_name}}</div>
+        </div>
+
+        <div class="submission-header-item">
+          <div class="submission-header-label">Notebook Title:</div>
+          <div id="submission-title" class="submission-header-value">{{notebook.title}}</div>
+        </div>
+
+        <div class="submission-header-item">
+          <div class="submission-header-label">Total Notes:</div>
+          <div class="submission-header-value">{{notebook.total_notes}}</div>
+        </div>
+
+        <div>
+          <button id="approve" class="submission-butt approve">Approve</button>
+          <button id="reject" class="submission-butt reject">Reject</button>
+        </div>
+      </div>
+
+      <div class="submission-divider"></div>
+
+      <div class="submission-window">
+        <ul class="note-list">
+        {% for note in notes %}
+          {% if note.id == note_to_render.id %}
+            {% if loop.first %}
+          <li class="note-list-item ">
+            {% else %}
+          <li class="note-list-item border-top ">
+            {% endif %}
+            <a href="/submissions/review/{{notebook.id}}?id={{note.id}}" class="note-list-link current-note ">
+              <div class="note-list-title">{{note.title}}</div>
+              <div class="note-list-snippet">{{ note.snippet | safe }}</div>
+            </a>
+          </li>
+          {% else %}
+            {% if loop.first %}
+          <li class="note-list-item ">
+            {% else %}
+          <li class="note-list-item border-top">
+            {% endif %}
+            <a href="/submissions/review/{{notebook.id}}?id={{note.id}}" class="note-list-link ">
+              <div class="note-list-title">{{note.title}}</div>
+              <div class="note-list-snippet">{{ note.snippet | safe }}</div>
+            </a>
+          </li>
+          {% endif %}
+        {% endfor %}
+        </ul>
+        <div class="note-viewed">
+          <div class="note-viewed-title">{{ note_to_render.title }}</div>
+          <section>
+          {{ note_to_render.content | safe }}
+          </section>
+        </div>
+      </div>
+
+    </div>
+
+    <div>
+
+    </div>
+
+    <div id="modal-reject-submission" class="reject-modal none">
+      <h2>Are you sure you want to reject this notebook?</h2>
+      <div class="reject-buttons-cont">
+        <button id="submit-rejection" class="submit-rejection">Confirm Rejection</button>
+        <button id="cancel-rejection" class="cancel-rejection">Cancel</button>
+      </div>
+      <div id="err-rejection" class="errors-in mt-16"></div>
+    </div>
+
+    <div id="modal-approve-submission" class="approve-modal none">
+      <h2>Select a category for this content.</h2>
+      {% if categories %}
+      <select id="approve-select" class="category-list">
+      {% for cat in categories %}
+        {% if loop.last %}
+        <option class="category-list-item" value="{{cat.id}}">{{cat.category}}</option>
+        {% else %}
+        <option class="category-list-item border-bottom" value="{{cat.id}}">{{cat.category}}</option>
+        {% endif %}
+      {% endfor %}
+      </select>
+      {% endif %}
+      <div class="flex mb-16 align-center">
+        <label for="checkbox-featured" class="label-checkbox-featured">Set as Featured?</label>
+        <input id="checkbox-featured" name="checkbox-featured" class="checkbox-featured" type="checkbox" />
+      </div>
+      <div class="approve-buttons-cont">
+        <button id="submit-approve" class="submit-approve">Submit</button>
+        <button id="cancel-approve" class="cancel-approve">Cancel</button>
+      </div>
+      <div id="err-approve" class="errors-in mt-16"></div>
+    </div>
+
+  </div>
+
+  <footer id="policy-footer" class="flex max-w1920 align-center">
+    <div class="policy-footer-div flex">
+      <p class="pointer-none">Copyright &copy; 2025 notearama.com. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

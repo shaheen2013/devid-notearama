@@ -1,0 +1,343 @@
+/* ENEX Upload Styles */
+
+.submission-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.submission-buttons .submissions {
+  margin: 0;
+}
+
+/* ENEX Modal */
+.enex-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.enex-modal.show {
+  display: flex;
+}
+
+.enex-modal-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.enex-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.enex-modal-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.25rem;
+}
+
+.enex-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.enex-close:hover {
+  color: #333;
+}
+
+.enex-modal-body {
+  padding: 1.5rem;
+}
+
+/* File Input */
+.enex-file-input {
+  margin-bottom: 1rem;
+}
+
+.enex-file-input input[type="file"] {
+  display: none;
+}
+
+.enex-file-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.enex-file-label:hover {
+  border-color: #096a2e;
+  background-color: #f9f9f9;
+}
+
+.enex-file-label.has-file {
+  border-color: #096a2e;
+  background-color: #f0f8f0;
+}
+
+.enex-file-text {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.enex-file-button {
+  background-color: #096a2e;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.enex-file-label:hover .enex-file-button {
+  background-color: #085a26;
+}
+
+/* Upload Info */
+.enex-upload-info {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border-left: 4px solid #096a2e;
+}
+
+.enex-upload-info p {
+  margin: 0.5rem 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.enex-upload-info p:first-child {
+  margin-top: 0;
+}
+
+.enex-upload-info p:last-child {
+  margin-bottom: 0;
+  font-weight: 500;
+}
+
+/* Progress Bar */
+.enex-upload-progress {
+  margin-bottom: 1.5rem;
+  display: none;
+}
+
+.enex-upload-progress.show {
+  display: block;
+}
+
+.enex-progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.enex-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #096a2e, #4CAF50);
+  width: 0%;
+  transition: width 0.3s ease;
+  animation: progress-pulse 2s ease-in-out infinite;
+}
+
+@keyframes progress-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.enex-progress-text {
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Modal Actions */
+.enex-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.enex-cancel {
+  background: none;
+  border: 1px solid #ccc;
+  color: #666;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.enex-cancel:hover {
+  background-color: #f5f5f5;
+  border-color: #999;
+}
+
+.enex-submit {
+  background-color: #096a2e;
+  border: none;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.enex-submit:hover {
+  background-color: #085a26;
+}
+
+.enex-submit:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Imports Section */
+.enex-imports-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  display: none;
+}
+
+.enex-imports-section.show {
+  display: block;
+}
+
+.enex-imports-section h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.enex-import-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: white;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  border: 1px solid #e9ecef;
+}
+
+.enex-import-item:last-child {
+  margin-bottom: 0;
+}
+
+.enex-import-filename {
+  font-weight: 500;
+  color: #333;
+  flex: 1;
+}
+
+.enex-import-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-left: 1rem;
+}
+
+.enex-import-status.uploaded {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.enex-import-status.parsing {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.enex-import-status.processing {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.enex-import-status.completed {
+  background-color: #e8f5e8;
+  color: #2e7d32;
+}
+
+.enex-import-status.failed {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.enex-import-date {
+  color: #666;
+  font-size: 0.8rem;
+  margin-left: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .enex-modal-content {
+    width: 95%;
+    margin: 1rem;
+  }
+  
+  .enex-modal-header,
+  .enex-modal-body {
+    padding: 1rem;
+  }
+  
+  .enex-modal-actions {
+    flex-direction: column;
+  }
+  
+  .enex-cancel,
+  .enex-submit {
+    width: 100%;
+  }
+  
+  .enex-import-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .enex-import-status,
+  .enex-import-date {
+    margin-left: 0;
+  }
+}

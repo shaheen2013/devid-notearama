@@ -1,0 +1,178 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT \n    -- notebook fields\n    n.id AS notebook_id,\n    n.user_id,\n    n.category AS category_id,\n    n.featured,\n    n.views AS notebook_views,\n    n.rating AS notebook_rating,\n    n.title AS notebook_title,\n    n.notebook_url,\n    n.total_notes,\n    n.platform_created_at AS platform_created_at_notebook,\n    n.platform_updated_at AS platform_updated_at_notebook,\n    n.created_at AS created_at_notebook,\n    n.updated_at AS updated_at_notebook,\n\n    -- note fields\n    no.id AS note_id,\n    no.notebook_id AS note_notebook_id,\n    no.views AS note_views,\n    no.rating AS note_rating,\n    no.title AS note_title,\n    no.content,\n    no.snippet,\n    no.css_file_url,\n    no.css_file_hash,\n    no.note_url,\n    no.platform_created_at AS platform_created_at_note,\n    no.platform_updated_at AS platform_updated_at_note,\n    no.created_at,\n    no.updated_at\n\n    FROM notebooks n\n    JOIN notes no ON no.notebook_id = n.id\n    WHERE n.id = $1\n    ORDER BY no.created_at ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "notebook_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "category_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "featured",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "notebook_views",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "notebook_rating",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 6,
+        "name": "notebook_title",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "notebook_url",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 8,
+        "name": "total_notes",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 9,
+        "name": "platform_created_at_notebook",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 10,
+        "name": "platform_updated_at_notebook",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 11,
+        "name": "created_at_notebook",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 12,
+        "name": "updated_at_notebook",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 13,
+        "name": "note_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 14,
+        "name": "note_notebook_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 15,
+        "name": "note_views",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 16,
+        "name": "note_rating",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 17,
+        "name": "note_title",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 18,
+        "name": "content",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 19,
+        "name": "snippet",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 20,
+        "name": "css_file_url",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 21,
+        "name": "css_file_hash",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 22,
+        "name": "note_url",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 23,
+        "name": "platform_created_at_note",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 24,
+        "name": "platform_updated_at_note",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 25,
+        "name": "created_at",
+        "type_info": "Timestamp"
+      },
+      {
+        "ordinal": 26,
+        "name": "updated_at",
+        "type_info": "Timestamp"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "1ef432d1b6e452705cc17eb08f83082cdb91202c797cf3c6c5eb8ffe47c4203a"
+}

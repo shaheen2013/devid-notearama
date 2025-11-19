@@ -1,0 +1,255 @@
+/* Normalize.css */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+  min-height: 100vh;
+  max-height: fit-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "Exo 2", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  margin: 0;
+  padding: 0;
+  /* overflow-x: hidden; */
+  overflow-x: clip;
+}
+
+html {
+  width: 100vw;
+  background-color: var(--html);
+}
+
+body {
+  max-width: 1920px;
+  width: 100%;
+  background-color: var(--body);
+}
+
+button {
+  padding: 0px;
+}
+
+a:-webkit-any-link {
+  color: black;
+}
+
+input:-webkit-autofill {
+  font-size: 16px; /* Match your input font size */
+  font-family: 'Exo 2', Arial;
+  color: inherit; /* Ensure color consistency */
+}
+
+
+input:focus, textarea:focus, select:focus {
+  outline: none; /* Removes the outline */
+  border: 1px solid transparent;  /* Optionally remove border (if desired) */
+}
+
+p {
+  margin: 0;
+  padding: 0px;
+}
+
+ul, ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+
+/* Disbale Print */
+@media print {
+  body {
+    display: none; /* Hide the entire page */
+  }
+}
+
+/* Variables */
+:root {
+  --primary: #096a2e;
+  --accent: #8ABE53;
+  --light-grey: #E6E6E6;
+  --dark-grey: #7a7a7a;
+  --font-size: 16px;
+  --font-family: 'Exo 2', 'Arial', sans-serif;
+  --spacing-unit: 8px;
+  --dark-mode-content: #161616;
+
+  --html: #353434;
+  /* --body: #E6E6E6; */
+  --body: white;
+  /* --header: #dadada; */
+  /* --header: #d9d9d9; */
+  --header: black;
+  /* --nav: #e6e6e6; */
+  --nav: white;
+  --nav-link: #222222;
+  /* --nav-link: #161616; */
+  --nav-link-selected: #1f1f1f;
+  --active-grey: #7a7a7a;
+  --shadow: 0 4px 4px rgba(0, 0, 0, 0.2);
+  --shadow-search: 0 4px 4px rgba(0, 0, 0, 0.2);
+  --searchbar: #eeeeee;
+  --search-icon: #eeeeee;
+  --search-button: #949494;
+  --search-text: #222222;
+  --login-hover: #e6e6e6;
+}
+
+.dark-theme {
+  --html: #171717;
+  /* --body: #161616; */
+  /* --body: hsl(0, 0%, 7%); */
+  --body: #222222;
+  /* --header: #131313; */
+  --header: #1f1f1f;
+  --nav: #222222;
+  --nav-link: #7a7a7a;
+  --nav-link-selected: #dadada;
+  --active-grey: #7a7a7a;
+  --shadow-search: none;
+  --searchbar: #333333;
+  --search-icon: #333333;
+  --search-text: #E6E6E6;
+  --login-hover: #333333;
+}
+
+
+/*********************************** PAGES ***********************************/
+
+
+.app-letters {
+  fill: var(--primary);
+}
+
+.app-logo {
+  fill: var(--accent);
+}
+
+.search-bar-form {
+  /* position: relative; */
+  /* border: 1px solid var(--dark-grey); */
+  border-radius: 24px;
+  height: 48px;
+  width: 504px;
+  /* border: 2px solid #E6E6E6; */
+  position: relative;
+  padding: 4px;
+  background-color: var(--searchbar);
+  /* box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1); */
+  box-shadow: var(--shadow-search);
+}
+
+
+.search-bar-focus {
+  /* border-color: var(--primary);
+  border-right: 1px solid transparent; */
+  /* box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1), inset 0px 0px 6px rgba(9, 106, 46, 0.5); */
+  /* box-shadow: var(--shadow), inset 0px 0px 6px rgba(9, 106, 46, 0.7); */
+}
+
+#search-bar::placeholder {
+  color: var(--active-grey);
+  font-family: 'Exo 2';
+  line-height: 1.15;
+}
+
+
+.welcome {
+  font-size: 14px;
+  font-weight: 400;
+  color: #eeeeee;
+}
+
+
+.sign-up-out-icon {
+  background-color: #a3e061;
+  height: 32px;
+  width: 32px;
+  justify-content: center;
+}
+
+.sign-out-icon {
+  fill: var(--dark-grey);
+  height: 20px;
+  width: 20px;
+}
+
+
+.navbar {
+  justify-content: space-evenly;
+  /* background-color: var(--light-grey); */
+  /* background-color: var(--body); */
+  background-color: var(--nav);
+  /* color: var(--light-grey); */
+  align-items: center;
+  height: 40px;
+  width: 100%;
+  flex-shrink: 0;
+  position: sticky;
+  top: 80px;
+  /* left: 0px; */
+  z-index: 1;
+  box-shadow: var(--shadow);
+}
+
+.content-wrap {
+  padding: 0;
+  height: fit-content;
+  width: 100%;
+  flex: 1 0 auto;
+  background-color: transparent;
+}
+
+.slogan-home {
+  font-size: 64px;
+}
+
+#footer-site { /* Break points later? */
+  background-color: black;
+  height: 100px;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.footer-links:link,
+.footer-links:visited {
+  text-decoration: none;
+  color: white;
+  position: relative;
+  padding: 4px 18px 4px 18px;
+  transition: all 0.2s ease-in-out;
+}
+
+.footer-links:hover {
+  color: var(--accent);
+}
+
+.footer-links::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background-color: white;
+  bottom: 0;
+  right: 0;
+}
+
+.footer-links.no-brdr::after {
+  content: '';
+  position: absolute;
+  width: 0px;
+  height: 0px;
+  bottom: 0;
+  right: 0;
+}

@@ -1,0 +1,90 @@
+####################################################################################################
+## Simple Builder - No musl cross-compilation
+####################################################################################################
+FROM rust:latest AS builder
+
+# Install build dependencies
+RUN apt-get update && \
+    apt-get install -y \
+        cmake \
+        build-essential \
+        pkg-config \
+        libssl-dev \
+        git \
+        ninja-build \
+        postgresql-client && \
+    rm -rf /var/lib/apt/lists/*
+
+# Fix aws-lc-sys compilation issues
+ENV AWS_LC_SYS_NO_ASM=1
+ENV CC=gcc
+ENV CMAKE_BUILD_TYPE=Release
+ENV AWS_LC_SYS_CMAKE_BUILDER=1
+
+# Enable SQLx offline mode for faster builds without database
+ENV SQLX_OFFLINE=true
+
+# Create appuser
+ENV USER=container
+ENV UID=10002
+
+RUN adduser \
+    --disabled-password \
+    --gecos "" \
+    --home "/nonexistent" \
+    --shell "/sbin/nologin" \
+    --no-create-home \
+    --uid "${UID}" \
+    "${USER}"
+
+WORKDIR /container
+
+COPY ./ .
+
+# Load environment variables from .env file if it exists
+RUN if [ -f ".env" ]; then \
+        echo "Loading environment from .env file..." && \
+        export $(cat .env | grep -v '^#' | xargs); \
+    fi
+
+# Build for the host architecture (debug build to allow AWS_LC_SYS_NO_ASM)
+RUN cargo build
+
+####################################################################################################
+## Final image
+####################################################################################################
+
+#FROM debian:bookworm-slim
+FROM debian:trixie-slim
+
+# Install runtime dependencies
+RUN apt-get update && \
+    apt-get install -y \
+        ca-certificates \
+        curl \
+        openssl \
+        libssl3 && \
+    rm -rf /var/lib/apt/lists/*
+
+# Import from builder.
+COPY --from=builder /etc/passwd /etc/passwd
+COPY --from=builder /etc/group /etc/group
+
+WORKDIR /container
+
+# Copy our build (debug version)
+COPY --from=builder /container/target/debug/notearama-web ./
+
+# Copy templates
+COPY --from=builder /container/templates ./templates
+
+# Copy static assets
+COPY --from=builder /container/static ./static
+
+EXPOSE 6001
+EXPOSE 10254
+
+# Use an unprivileged user.
+USER container:container
+
+CMD ["/container/notearama-web"] 

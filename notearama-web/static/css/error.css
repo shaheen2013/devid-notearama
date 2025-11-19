@@ -1,0 +1,40 @@
+
+h1.err500 {
+  color: hsl(143, 84%, 23%);
+  font-size: 256px;
+  line-height: 1;
+  margin: 0;
+}
+
+h2.err500 {
+  color: #8ABE53;
+  font-size: 48px;
+}
+
+a.err500:link,
+a.err500:visited {
+  text-decoration: none;
+  color: #096a2e;
+}
+
+a.err500:hover {
+  text-decoration: underline;
+}
+
+p.err500 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+div.content-wrap.err500 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+a.support:link,
+a.support:visited {
+  text-decoration: none;
+  color: #ff1649;
+}

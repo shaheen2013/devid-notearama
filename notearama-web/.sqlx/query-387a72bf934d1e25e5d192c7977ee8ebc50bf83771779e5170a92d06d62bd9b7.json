@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE notebooks SET views = COALESCE(views, 0) + 1 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "387a72bf934d1e25e5d192c7977ee8ebc50bf83771779e5170a92d06d62bd9b7"
+}

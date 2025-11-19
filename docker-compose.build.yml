@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # PostgreSQL database for build-time SQLx checks
+  postgres-build:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: notearama_build
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_build_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Build service that depends on the database
+  notearama-web-build:
+    build:
+      context: ./notearama-web
+      dockerfile: Dockerfile.simple
+      args:
+        DATABASE_URL: postgresql://postgres:postgres@postgres-build:5432/notearama_build
+    depends_on:
+      postgres-build:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres-build:5432/notearama_build
+    volumes:
+      - ./notearama-web:/workspace
+      - /workspace/target
+    working_dir: /workspace
+    command: >
+      sh -c "
+        echo 'Waiting for database to be ready...' &&
+        until pg_isready -h postgres-build -p 5432 -U postgres; do
+          sleep 1;
+        done &&
+        echo 'Running database migrations...' &&
+        cargo sqlx migrate run &&
+        echo 'Building application...' &&
+        cargo build
+      "
+
+volumes:
+  postgres_build_data:

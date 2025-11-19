@@ -1,0 +1,100 @@
+
+div.submissions-cont {
+  display: flex;
+  flex-direction: column;
+
+
+  padding: 64px 64px 64px 384px;
+
+}
+
+h1.submissions {
+  margin: 8px 0 8px 0;
+}
+
+div.submissions-divider {
+  width: 100%;
+  background-color: #ccc;
+  min-height: 2px;
+  margin-bottom: 16px;
+}
+
+div.submissions {
+  width: 25%;
+  font-size: 22px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  /* justify-content: center; */
+  padding-left: 8px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+div.submissions-num {
+  width: 10%;
+  font-size: 22px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+ul.submissions-list {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-top: 16px;
+  overflow-y: auto;
+
+  max-height: 1024px;
+}
+
+li.submissions-list-item {
+  display: flex;
+  width: 100%;
+  height: 40px;
+}
+
+
+a.submissions-list-link:link,
+a.submissions-list-link:visited {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: black;
+  background-color: rgb(210, 240, 210);
+
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+a.submissions-list-link:link:hover,
+a.submissions-list-link:visited:hover {
+  background-color: rgb(185, 236, 185);
+}
+
+a.submissions-list-link-viewing:link,
+a.submissions-list-link-viewing:visited {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: black;
+  background-color: rgb(230, 123, 123);
+
+  cursor: pointer;
+}
+
+.border-bottom {
+  border-bottom: 1px solid #ccc;
+}
+
+.border-right {
+  border-right: 1px solid #ccc;
+}

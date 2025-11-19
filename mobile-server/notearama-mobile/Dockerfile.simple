@@ -1,0 +1,73 @@
+####################################################################################################
+## Simple Builder - No musl cross-compilation
+####################################################################################################
+FROM rust:latest AS builder
+
+# Install build dependencies
+RUN apt-get update && \
+    apt-get install -y \
+        cmake \
+        build-essential \
+        pkg-config \
+        libssl-dev \
+        git \
+        ninja-build && \
+    rm -rf /var/lib/apt/lists/*
+
+# Fix aws-lc-sys compilation issues
+ENV AWS_LC_SYS_NO_ASM=1
+ENV CC=gcc
+ENV CMAKE_BUILD_TYPE=Release
+ENV AWS_LC_SYS_CMAKE_BUILDER=1
+
+# Create appuser
+ENV USER=container
+ENV UID=10003
+
+RUN adduser \
+    --disabled-password \
+    --gecos "" \
+    --home "/nonexistent" \
+    --shell "/sbin/nologin" \
+    --no-create-home \
+    --uid "${UID}" \
+    "${USER}"
+
+WORKDIR /container
+
+COPY ./ .
+
+# Build with debug (required for AWS_LC_SYS_NO_ASM)
+RUN cargo build
+
+####################################################################################################
+## Final image
+####################################################################################################
+FROM debian:bookworm-slim
+
+# Install runtime dependencies
+RUN apt-get update && \
+    apt-get install -y \
+        ca-certificates \
+        curl && \
+    rm -rf /var/lib/apt/lists/*
+
+# Import from builder.
+COPY --from=builder /etc/passwd /etc/passwd
+COPY --from=builder /etc/group /etc/group
+
+WORKDIR /container
+
+# Copy our build
+COPY --from=builder /container/target/debug/notearama-admin ./
+
+# Copy templates
+COPY --from=builder /container/templates ./templates
+
+# Copy static assets
+COPY --from=builder /container/static ./static
+
+# Use an unprivileged user.
+USER container:container
+
+CMD ["/container/notearama-admin"] 

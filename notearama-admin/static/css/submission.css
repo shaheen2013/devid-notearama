@@ -1,0 +1,404 @@
+
+.submission-cont {
+  width: 100%;
+  padding: 64px 64px 64px 384px;
+}
+
+.submission-header {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.submission-header-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.submission-header-label {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.submission-header-value {
+
+}
+
+.submission-butt {
+  height: 40px;
+
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.reject {
+  background-color: #C41E3A;
+}
+
+.reject:hover {
+  background-color: #9e192f;
+}
+
+.approve {
+  background-color: #096a2e;
+
+  margin-right: 16px;
+}
+
+.approve:hover {
+  background-color: #06471f;
+}
+
+.submission-divider {
+  width: 100%;
+  height: 2px;
+  background-color: #ccc;
+
+  margin-top: 8px;
+}
+
+.submission-window {
+  display: flex;
+
+  width: 100%;
+
+  margin-top: 24px;
+
+  border: 1px solid #ccc;
+  border-radius: 6px;
+
+  min-height: 1024px;
+  max-height: 1024px;
+}
+
+.note-list {
+  /* Reset */
+  /* padding: 0;
+  margin: 0;
+  list-style: none; */
+
+  width: 30%;
+  overflow-y: scroll;
+  background-color: #efefef;
+  border-right: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.note-list-item {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  background-color: #eee;
+
+  height: 128px;
+  padding: 16px;
+
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  padding: 4px;
+}
+
+/* .note-list-item:hover {
+  background-color: white;
+} */
+
+/* .current-note {
+  border: 2px solid #096a2e;
+  background-color: white;
+} */
+
+a.note-list-link:link,
+a.note-list-link:visited {
+  text-decoration: none;
+  color: black;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 4px;
+
+  width: 100%;
+  height: 100%;
+
+  border: 1px solid #eee;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+}
+
+a.note-list-link:link:hover,
+a.note-list-link:visited:hover {
+  background-color: white;
+}
+
+a.current-note:link,
+a.current-note:visited {
+  border: 2px solid #096a2e;
+  background-color: white;
+}
+
+.note-list-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.note-list-snippet {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #888;
+}
+
+.note-viewed {
+  width: 70%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+}
+
+.note-viewed ul {
+  padding-left: 40px;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  list-style: initial; /* Resets to browser default */
+}
+
+.note-viewed ol {
+  padding-left: 40px;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  list-style: decimal; /* Resets to browser default */
+}
+
+.note-viewed a:-webkit-any-link {
+  color: blue;
+}
+
+.note-viewed input[type="checkbox"] {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.note-viewed li {
+  margin: 4px 0px;
+}
+
+.note-viewed li > div:only-child {
+  display: inline;
+}
+
+.note-viewed-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.reject-modal {
+  width: 600px;
+  padding: 32px;
+
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+  background-color: white;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.reject-buttons-cont {
+  display: flex;
+  justify-content: space-evenly;
+
+  width: 100%;
+
+  margin-top: 24px;
+}
+
+.submit-rejection {
+  padding: 8px 16px;
+
+  height: 40px;
+
+  border: none;
+  border-radius: 20px;
+
+  color: white;
+
+  background-color: #096a2e;
+
+  cursor: pointer;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  transition: all 0.2s ease-in-out;
+}
+
+.submit-rejection:hover {
+  background-color: #06471f;
+}
+
+.cancel-rejection {
+  padding: 8px 16px;
+
+  height: 40px;
+
+  border: none;
+  border-radius: 20px;
+
+  color: white;
+
+  background-color: #C41E3A;
+
+  cursor: pointer;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  transition: all 0.2s ease-in-out;
+}
+
+.cancel-rejection:hover {
+  background-color: #9e192f;
+}
+
+
+.border-top {
+  border-top: 1px solid #ccc;
+}
+
+.border-bottom {
+  border-bottom: 1px solid #ccc;
+}
+
+.approve-modal {
+  width: 600px;
+  padding: 32px;
+  padding-bottom: 0px;
+
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+  background-color: white;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;  
+}
+
+
+.category-list {
+  background-color: white;
+  height: 40px;
+  width: 100%;
+  border: 2px solid black;
+  border-radius: 6px;
+  margin-top: 8px;
+  margin-bottom: 24px;
+  padding-left: 16px;
+  padding-top: 2px;
+  font-size: 18px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.category-list:focus {
+  border: 2px solid black;
+}
+
+.category-list-item {
+  height: 36px;
+  margin: 0px;
+  padding: 8px;
+  cursor: pointer;
+  background-color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.approve-buttons-cont {
+  display: flex;
+  justify-content: space-evenly;
+
+  width: 100%;
+}
+
+.submit-approve {
+  padding: 8px 16px;
+
+  height: 40px;
+
+  border: none;
+  border-radius: 20px;
+
+  color: white;
+
+  background-color: #096a2e;
+
+  cursor: pointer;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  transition: all 0.2s ease-in-out;
+}
+
+.submit-approve:hover {
+  background-color: #06471f;
+}
+
+.cancel-approve {
+  padding: 8px 16px;
+
+  height: 40px;
+
+  border: none;
+  border-radius: 20px;
+
+  color: white;
+
+  background-color: #C41E3A;
+
+  cursor: pointer;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  transition: all 0.2s ease-in-out;
+}
+
+.cancel-approve:hover {
+  background-color: #9e192f;
+}

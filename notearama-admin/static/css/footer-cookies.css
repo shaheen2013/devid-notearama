@@ -1,0 +1,115 @@
+/* FOOTER */
+
+#policy-footer {
+  height: 64px;
+  width: 100%;
+  padding: 0 128px;
+  background-color: #1f1f1f;
+  color: var(--dark-grey);
+  margin-top: auto;
+}
+
+.policy-footer-div {
+  width: 596px;
+  justify-content: space-between;
+}
+
+.policy-footer-links-div {
+  width: 192px;
+  display: flex;
+  justify-content: space-between;
+}
+
+a.policy-footer-links {
+  font-size: 14px;
+  color: #949494;
+  text-decoration: none;
+}
+
+a.policy-footer-links:hover {
+  text-decoration: underline;
+}
+
+.footer-links:link,
+.footer-links:visited {
+  text-decoration: none;
+  color: white;
+  position: relative;
+  padding: 4px 18px 4px 18px;
+  transition: all 0.2s ease-in-out;
+}
+
+.footer-links:hover {
+  color: var(--accent);
+}
+
+.footer-links::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background-color: white;
+  bottom: 0;
+  right: 0;
+}
+
+.footer-links.no-brdr::after {
+  content: '';
+  position: absolute;
+  width: 0px;
+  height: 0px;
+  bottom: 0;
+  right: 0;
+}
+
+
+
+
+
+
+
+/* COOKIES */
+
+#cookie-policy {
+  height: 64px;
+  width: 100%;
+  padding: 0 40px;
+  background-color: #7a7a7a;
+  align-items: center;
+  justify-content: space-between;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease-in, visibility 0.5s ease-in;
+  position: sticky;
+  bottom: 0px;
+}
+
+#cookie-policy.visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+.cookie-priv:link,
+.cookie-priv:visited {
+  color: white;
+}
+
+.cookie-pref {
+  width: 192px;
+  justify-content: space-between;
+}
+
+.cookie-butt {
+  border: 1px solid white;
+  border-radius: 4px;
+  color: white;
+  background-color: transparent;
+  height: 32px;
+  width: 88px;
+  transition: all 0.2s ease-in-out;
+}
+
+.cookie-butt:hover {
+  background-color: white;
+  color: var(--dark-grey);
+}

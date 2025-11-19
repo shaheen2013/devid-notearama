@@ -1,0 +1,144 @@
+/* Featured Notebooks Styles */
+.featured-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.featured-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.category-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 2rem;
+  padding-top: 1rem;
+}
+
+.notebooks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.notebook-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.notebook-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.notebook-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.notebook-meta {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.notebook-meta span {
+  background: #f5f5f5;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: #666;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.notebook-category {
+  background: #e3f2fd !important;
+  color: #1976d2 !important;
+}
+
+.notebook-rating {
+  background: #fff3e0 !important;
+  color: #f57c00 !important;
+}
+
+.notebook-link {
+  display: inline-block;
+  background: #007bff;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.notebook-link:hover {
+  background: #0056b3;
+  color: white;
+  text-decoration: none;
+}
+
+.modal-trigger {
+  display: inline-block;
+  background: #007bff;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.modal-trigger:hover {
+  background: #0056b3;
+  color: white;
+  text-decoration: none;
+}
+
+.no-notebooks {
+  text-align: center;
+  color: #666;
+  font-size: 1.125rem;
+  margin-top: 2rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .featured-section {
+    padding: 1rem;
+  }
+  
+  .featured-title {
+    font-size: 2rem;
+  }
+  
+  .notebooks-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .notebook-card {
+    padding: 1rem;
+  }
+}

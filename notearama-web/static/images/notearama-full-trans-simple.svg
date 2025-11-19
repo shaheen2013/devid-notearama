@@ -1,0 +1,11 @@
+<svg width="578" height="116" viewBox="0 0 578 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Simple text-based logo -->
+  <text x="10" y="60" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#333">
+    Notearama
+  </text>
+  <!-- Simple icon placeholder -->
+  <circle cx="520" y="58" r="20" fill="#007bff" stroke="#333" stroke-width="2"/>
+  <text x="520" y="65" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">
+    N
+  </text>
+</svg>

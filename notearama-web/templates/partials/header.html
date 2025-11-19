@@ -1,0 +1,39 @@
+<header class="header-home flex max-w1920 ez03" id="header">
+  <a href="/" class="main-logo-a pointer">
+    <img class="h-100" src="/static/images/notearama-full-trans.svg" />
+  </a>
+  <form id="search-form" class="search-bar-form flex ez03" form-action="">
+    <input type="text" id="search-bar" class="ez03" placeholder="Search Notearama" />
+    <button id="search-butt" class="pointer search-butt ez03">
+      <svg id="search-icon" class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" x2="16.65" y1="21" y2="16.65"/>
+      </svg>
+    </button>
+  </form>
+  <div class="user-div flex">
+    <div class="account-header">
+      {% if user_logged_in %}
+      <div class="account-circle-div flex">
+        <div class="account-initial no-caret">{{ user_initial }}</div>
+      </div>
+      <div class="welcome flex col">
+        <div class="hello ellipsis no-caret">Hello, {{ display_name }}</div>
+        <a href="/profile" class="account-link">Account</a>
+      </div>
+      {% else %}
+      <div class="account-circle-div flex">
+        <svg class="account-circle" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f">
+          <path d="M234-276q51-39 114-61.5T480-360q69 0 132 22.5T726-276q35-41 54.5-93T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 59 19.5 111t54.5 93Zm246-164q-59 0-99.5-40.5T340-580q0-59 40.5-99.5T480-720q59 0 99.5 40.5T620-580q0 59-40.5 99.5T480-440Zm0 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q53 0 100-15.5t86-44.5q-39-29-86-44.5T480-280q-53 0-100 15.5T294-220q39 29 86 44.5T480-160Zm0-360q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm0-60Zm0 360Z"/>
+        </svg>
+      </div>
+      <a href="/login" class="login bg-body pointer ez02">LOGIN</a>
+      {% endif %}
+    </div>
+    {% if user_logged_in %}
+    <button id="sign-out" class="ez02 pointer">SIGN OUT</button>
+    {% else %}
+    <a href="/signup" id="sign-up-out" class="bord-50 bg-secondary pointer ez02">SIGN UP</a>
+    {% endif %}
+  </div>
+</header>

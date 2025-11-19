@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM user_note_rating WHERE user_id = $1 AND note_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "46bc0c7bc05da137fbbeb64ef737f6bec94a30da859735afbbf9fc36bfbdc47e"
+}

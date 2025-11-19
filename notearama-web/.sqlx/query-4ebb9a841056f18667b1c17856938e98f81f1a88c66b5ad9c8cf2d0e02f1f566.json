@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE enex_processing_progress SET status = $1, notebooks_processed = $2, notes_processed = $3, total_notebooks = $4, total_notes = $5, current_notebook = $6, error_message = $7, updated_at = $8 WHERE import_id = $9",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Int4",
+        "Int4",
+        "Int4",
+        "Int4",
+        "Varchar",
+        "Text",
+        "Timestamptz",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4ebb9a841056f18667b1c17856938e98f81f1a88c66b5ad9c8cf2d0e02f1f566"
+}

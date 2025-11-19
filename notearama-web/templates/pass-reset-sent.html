@@ -1,0 +1,12 @@
+{% extends "base-simple.html" %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="/static/css/confirm-sent.css?v=0" />
+{% endblock extra_css %}
+
+{% block title %}Notearama | Reset Password.{% endblock title %}
+
+{% block content %}
+    <h1 class="sent">A password reset link has been sent to your email.</h1>
+    <a href="/login" class="sent">Back to Login</a>
+{% endblock content %}

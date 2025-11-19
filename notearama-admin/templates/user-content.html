@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" id="html" class="ez-bc">
+<head>
+  <meta charset="UTF-8">
+
+  <title>Notearama | Discover. Create. Connect.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <script src="/static/scripts/header.js?v=0"></script>
+  <!-- <script src="/static/scripts/profile.js?v=5"></script> -->
+  <script src="/static/scripts/loader.js?v=0"></script>
+  <script src="/static/scripts/account.js?v=1"></script>
+
+
+  <link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg" />
+  <link rel="icon" type="image/png" href="/static/icons/android-chrome-192x192.png" sizes="192x192" />
+  <link rel="icon" type="image/png" href="/static/icons/android-chrome-512x512.png" sizes="512x512" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon-16x16.png" sizes="16x16" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon-32x32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/static/icons/site.webmanifest" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+
+  <link rel="stylesheet" href="/static/css/fonts.css" />
+  <link rel="stylesheet" href="/static/css/loader.css?v=0" />
+  <link rel="stylesheet" href="/static/css/base.css?v=0" />
+  <link rel="stylesheet" href="/static/css/header.css?v=0" />
+  <link rel="stylesheet" href="/static/css/nav.css?v=0" />
+  <link rel="stylesheet" href="/static/css/footer-cookies.css?v=0" />
+
+  <!-- page styles and bp -->
+  <link rel="stylesheet" href="/static/css/account.css?v=0" />
+  <link rel="stylesheet" href="/static/css/profile.css?v=8" />
+  <link rel="stylesheet" href="/static/css/icons.css?v=0" />
+  <link rel="stylesheet" href="/static/css/user-content.css?v=0" />
+
+
+  <link rel="stylesheet" href="/static/css/utility.css?v=0" />
+  <link rel="canonical" href="https://app.notearama.com/" />
+
+</head>
+<body id="body" class="ez03">
+  <div class="loader none" id="loader">
+    <div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  </div>
+  <header class="header-home flex max-w1920 ez03 header-shadow" id="header">
+    <div class="policy-logo-disc-div flex align-center">
+      <a href="/" class="main-logo-a pointer">
+        <img class="h-100" src="/static/images/notearama-full-trans.svg" />
+      </a>
+    </div>
+
+    <div class="user-div flex">
+      <div class="account-header">
+        <div class="account-circle-div flex">
+          <div class="account-initial no-caret">{{ user_initial }}</div>
+        </div>
+        <div class="welcome flex col">
+          <div class="hello ellipsis no-caret">Hello, {{ display_name }}</div>
+          <a href="/admins/profile/{{my_id}}" class="account-link">Account</a>
+        </div>
+      </div>
+      <button id="sign-out" class="ez02 pointer">SIGN OUT</button>
+
+    </div>
+  </header>
+
+  <div id="content-account" class="content-account rel">
+
+    <nav id="user-nav" class="flex col account-nav max-w1920 ez03 navbar-shadow">
+      {% if is_super %}
+      <a href="/manage-admins" id="admins" class="account pointer flex align-center fs-24">
+        <svg id="icon-admins" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/>
+        </svg>&nbsp;&nbsp;Manage Admins
+      </a>
+      {% endif %}
+      <a href="/manage-users" id="users" class="account pointer flex align-center fs-24">
+        <svg id="icon-users" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/>
+        </svg>&nbsp;&nbsp;Manage Users
+      </a>
+      <a href="/manage-submissions" id="submissions" class="account pointer flex align-center fs-24">
+        <svg id="icon-submissions" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M400-400h160v-80H400v80Zm0-120h320v-80H400v80Zm0-120h320v-80H400v80Zm-80 400q-33 0-56.5-23.5T240-320v-480q0-33 23.5-56.5T320-880h480q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H320Zm0-80h480v-480H320v480ZM160-80q-33 0-56.5-23.5T80-160v-560h80v560h560v80H160Zm160-720v480-480Z"/>
+        </svg>&nbsp;&nbsp;Manage Submissions
+      </a>
+      <a href="/manage-notebooks" id="notebooks" class="account pointer flex align-center fs-24">
+        <svg id="icon-notebooks" class="account" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M400-400h160v-80H400v80Zm0-120h320v-80H400v80Zm0-120h320v-80H400v80Zm-80 400q-33 0-56.5-23.5T240-320v-480q0-33 23.5-56.5T320-880h480q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H320Zm0-80h480v-480H320v480ZM160-80q-33 0-56.5-23.5T80-160v-560h80v560h560v80H160Zm160-720v480-480Z"/>
+        </svg>&nbsp;&nbsp;Manage Notebooks
+      </a>
+    </nav>
+
+    <div class="content-cont">
+      <div class="user-icon-cont">
+        <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#1f1f1f"><path d="M234-276q51-39 114-61.5T480-360q69 0 132 22.5T726-276q35-41 54.5-93T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 59 19.5 111t54.5 93Zm246-164q-59 0-99.5-40.5T340-580q0-59 40.5-99.5T480-720q59 0 99.5 40.5T620-580q0 59-40.5 99.5T480-440Zm0 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q53 0 100-15.5t86-44.5q-39-29-86-44.5T480-280q-53 0-100 15.5T294-220q39 29 86 44.5T480-160Zm0-360q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm0-60Zm0 360Z"/></svg>
+      </div>
+      <div class="user-fullname">{{user.first_name}}&nbsp;{{user.last_name}}</div>
+      <div class="divider"></div>
+
+      {% if collections %}
+      <h2 class="user-content-headers">Collections</h2>
+      <div class="flex w-100 mb-16">
+        <div class="col-title">Title</div>
+        <div class="col-views">Views</div>
+        <div class="col-updated">Updated</div>
+      </div>
+      <ul class="user-content-collections-list">
+        {% for c in collections %}
+          {% if loop.last %}
+        <li class="w-100">
+          <a href="" class="user-content-collections-list-item">
+            <div class="collection-title">{{c.title}}</div>
+            <div class="collection-views">{{c.views}}</div>
+            <div class="collection-update">{{c.updated_at}}</div>
+          </a>
+        </li>
+          {% else %}
+        <li class="w-100">
+          <a href="" class="user-content-collections-list-item border-bottom">
+            <div class="collection-title">{{c.title}}</div>
+            <div class="collection-views">{{c.views}}</div>
+            <div class="collection-update">{{c.updated_at}}</div>
+          </a>
+        </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if notebooks %}
+      <h2 class="user-content-headers">Notebooks</h2>
+
+      <div class="flex w-100 mb-16">
+        <div class="col-title">Title</div>
+        <div class="col-views">Views</div>
+        <div class="col-updated">Updated</div>
+      </div>
+      <ul class="user-content-notebooks-list">
+        {% for n in notebooks %}
+          {% if loop.last %}
+        <li class="w-100">
+          <a href="/edit-content/{{user.username}}/notebook/{{n.id}}/note/{{n.first_note_id}}" class="user-content-collections-list-item">
+            <div class="collection-title">{{n.title}}</div>
+            <div class="collection-views">{{n.views}}</div>
+            <div class="collection-update">{{n.updated_at}}</div>
+          </a>
+        </li>
+          {% else %}
+        <li class="w-100">
+          <a href="/edit-content/{{user.username}}/notebook/{{n.id}}/note/{{n.first_note_id}}" class="user-content-collections-list-item border-bottom">
+            <div class="collection-title">{{n.title}}</div>
+            <div class="collection-views">{{n.views}}</div>
+            <div class="collection-update">{{n.updated_at}}</div>
+          </a>
+        </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <footer id="policy-footer" class="flex max-w1920 align-center">
+    <div class="policy-footer-div flex">
+      <p class="pointer-none">Copyright &copy; 2025 notearama.com. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

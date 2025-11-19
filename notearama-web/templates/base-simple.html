@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  {% block favicons %}
+  <link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg" />
+  <link rel="icon" type="image/png" href="/static/icons/android-chrome-192x192.png" sizes="192x192" />
+  <link rel="icon" type="image/png" href="/static/icons/android-chrome-512x512.png" sizes="512x512" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon-16x16.png" sizes="16x16" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon-32x32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/static/icons/site.webmanifest" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+  {% endblock favicons %}
+  
+  {% block stylesheets %}
+  <link rel="stylesheet" href="/static/css/fonts.css" />
+  <link rel="stylesheet" href="/static/css/loader.css?v=0" />
+  <link rel="stylesheet" href="/static/css/base.css?v=0" />
+  <link rel="stylesheet" href="/static/css/utility.css?v=0" />
+  {% endblock stylesheets %}
+  
+  {% block extra_css %}{% endblock extra_css %}
+  <link rel="canonical" href="https://app.notearama.com/" />
+  <title>{% block title %}Notearama{% endblock title %}</title>
+</head>
+<body class="bg-secondary">
+  <div class="sent flex flex-col align-center">
+    <div class="h-72 flex col just-center">
+      <a href="/" class="w-fit h-fit pointer">
+        <img class="h-64" src="/static/images/notearama-full-trans.svg" />
+      </a>
+    </div>
+    {% block content %}{% endblock content %}
+  </div>
+</body>
+</html>

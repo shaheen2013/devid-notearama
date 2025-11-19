@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n          n.id AS notebook_id,\n          n.title AS notebook_title,\n          n.category AS notebook_category,\n          n.featured AS notebook_featured,\n          u.username AS user_username,\n          (\n            SELECT no.id\n            FROM notes no\n            WHERE no.notebook_id = n.id\n            ORDER BY no.created_at\n            LIMIT 1\n          ) AS first_note_id\n        FROM notebooks n\n        JOIN users u ON u.id = n.user_id\n        WHERE n.title ILIKE $1\n        ORDER BY n.created_at;\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "notebook_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "notebook_title",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "notebook_category",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "notebook_featured",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "user_username",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "first_note_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "6e92ef2dd2663eca63ce815f0d40c00c7370342f9a3392f49911a6dcc12a07e4"
+}

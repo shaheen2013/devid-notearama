@@ -1,0 +1,326 @@
+/****************************** UTILITY CLASSES ******************************/
+
+
+.align-end {
+  align-items: end;
+}
+
+.just-end {
+  justify-content: flex-end;
+}
+
+.trans100x {
+  transform: translateX(100%);
+}
+
+.trans-100x {
+  transform: translateX(-100%);
+}
+
+.w-fit {
+  width: fit-content;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.h-100 {
+  height: 100%;
+}
+
+.h-56 {
+  height: 56px;
+}
+
+
+.abs {
+  position: absolute;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.b-0 {
+  bottom: 0px;
+}
+
+.b-64 {
+  bottom: 64px;
+}
+
+.bc-lg {
+  background-color: var(--light-grey);
+}
+
+.bg-body {
+  background-color: var(--searchbar);
+}
+
+.bg-violet {
+  background-color: blueviolet;
+}
+
+.bg-secondary {
+  background-color: var(--accent);
+}
+
+.block {
+  display: block;
+}
+
+.bord-50 {
+  border-radius: 50%;
+}
+
+.col {
+  flex-direction: column;
+}
+
+.c-primary {
+  color: var(--primary)
+}
+
+.c-blue {
+  color: rgb(12, 12, 54);
+}
+
+.c-w {
+  color: white;
+}
+
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #eeeeee,
+}
+
+.absolute {
+  position: absolute;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.sticky {
+  position: sticky;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.wb-all {
+  word-break: break-all;
+  width: 600px;
+}
+
+.fnt-bld {
+  font-weight: bold;
+}
+
+.fs-18 {
+  font-size: 18px;
+}
+
+.fs-20 {
+  font-size: 20px;
+}
+
+.fs-24 {
+  font-size: 24px;
+}
+
+.fs-32 {
+  font-size: 32px;
+}
+
+.fs-100 {
+  font-size: 50px;
+}
+
+.just-bet {
+  justify-content: space-between;
+}
+
+.just-center {
+  justify-content: center;
+}
+
+.just-start {
+  justify-content: flex-start;
+}
+
+.align-start {
+  align-items: flex-start;
+}
+
+.max-w1920 {
+  max-width: 1920px;
+}
+
+.ml-8 {
+  margin-left: 8px;
+}
+
+.mr-8 {
+  margin-right: 8px;
+}
+
+.mb-48 {
+  margin-bottom: 48px;
+}
+
+.mt-35 {
+  margin-top: 35px;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.mt-24 {
+  margin-top: 24px;
+}
+
+.no-caret {
+  user-select: none;
+}
+
+.pad-h-64 {
+  padding: 0 64px;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.ez01 {
+  transition: all 0.1s ease-in-out;
+}
+
+.ez02 {
+  transition: all 0.2s ease-in-out;
+}
+
+.ez03 {
+  transition: all 0.3s ease-in-out;
+}
+
+.rel {
+  position: relative;
+}
+
+.h100 {
+  height: 100%;
+}
+
+.w30 {
+  width: 30%;
+}
+
+.w-fit {
+  width: fit-content;
+}
+
+.h-fit {
+  height: fit-content;
+}
+
+.h-64 {
+  height: 64px;
+}
+
+.max {
+  max-width: 1920px;
+}
+
+.z1 {
+  z-index: 1;
+}
+
+.z2 {
+  z-index: 2;
+}
+
+.mt32 {
+  margin-top: 32px;
+}
+
+.mb-15 {
+  margin-bottom: 15px;
+}
+
+.header-shadow {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8), 0 4px 8px rgba(0,0,0, 0.4);
+}
+
+.navbar-shadow {
+  box-shadow: 1px 0 4px rgba(0,0,0, 0.3);
+}
+
+.just-sb {
+  justify-content: space-between;
+}
+
+
+.h-72 {
+  height: 72px;
+}
+
+
+.visible {
+  visibility: visible;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.none {
+  display: none;
+}
+
+
+.w-50 {
+  width: 50%;
+}
+
+.fill {
+  flex: 1 0 auto;
+}
+
+.pt-none {
+  padding-top: 0px;
+}
+
+.mt-none {
+  margin-top: 0px;
+}
+
+.mr-16 {
+  margin-right: 16px;
+}
+
+.mt-8 {
+  margin-top: 8px;
+}
+
+
+.rel {
+  position: relative;
+}
+
+
+
+
+
+
+/*****************************************************************************/

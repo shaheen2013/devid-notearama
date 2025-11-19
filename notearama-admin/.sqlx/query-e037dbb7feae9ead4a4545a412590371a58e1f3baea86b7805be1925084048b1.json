@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE sitemapindex SET index_xml = $1 WHERE id = TRUE",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e037dbb7feae9ead4a4545a412590371a58e1f3baea86b7805be1925084048b1"
+}

@@ -1,0 +1,8 @@
+# FOLDERS
+target/
+debug/
+local/
+material_icons/
+
+# Files
+*.env

@@ -1,0 +1,146 @@
+{% extends "base-account.html" %}
+
+{% block scripts %}
+  <script src="/static/scripts/header.js?v=7"></script>
+  <script src="/static/scripts/profile.js?v=5"></script>
+  <script src="/static/scripts/loader.js?v=0"></script>
+  <script src="/static/scripts/account.js?v=0"></script>
+{% endblock scripts %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="/static/css/profile.css?v=8" />
+  <link rel="stylesheet" href="/static/css/icons.css?v=0" />
+{% endblock extra_css %}
+
+{% block content %}
+
+    <form class="profile">
+      <h2 class="mt-none">Account Information</h2>
+      <div class="flex w-100">
+        <div class="w-100 mr-16">
+          <label class="block" for="user-id">User ID</label>
+          <input id="user-id" type="text" name="user-id" value="{{username}}" readonly />
+          <div id="err-username" class="errors-in flex align-center just-center"></div>
+        </div>
+
+        <div class="flex w-100">
+          <div class="w-100 mr-16">
+            <label class="block" for="role">User Type</label>
+            <input id="role" type="text" name="role" value="{{role}}" readonly tabindex="-1" />
+            <div class="errors-in flex align-center just-center"></div>
+          </div>
+          <div class="w-100">
+            <label class="block" for="signup-date">Signup Date</label>
+            <input id="signup-date" type="text" name="signup-date" value="{{signup}}" readonly tabindex="-1" />
+            <div class="errors-in flex align-center just-center"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex w-100" >
+        <div class="w-100 mr-16">
+          <label class="block" for="email">Email</label>
+          <input id="email" type="text" name="email" value="{{email}}" readonly tabindex="-1" autocomplete="off" />
+          <div class="inform flex align-center just-center">if you need to update your email address, please contact support at &nbsp;<a href="mailto:customer.support@notearama.com" class="mailto">customer.support@notearama.com</a></div>
+        </div>
+
+        <div class="w-100">
+          <div class="block">Email Verified</div>
+          {% if email_verified %}
+          <button class="email-verified" disabled><div class="green-circle"><span class="check-mark">&#10003;</span></div></button>
+          {% else %}
+          {% if verification_sent %}
+          <button class="verification-sent" disbaled>Pending</button>
+          {% else %}
+          <button id="verify-email" class="verify-email">Verify email</button>
+          {% endif %}
+          {% endif %}
+          <div id="err-verify" class="errors-in flex align-center just-center"></div>
+        </div>
+      </div>
+      
+      <h2>Personal Information</h2>
+      <div class="flex w-100" >
+        <div class="w-100 mr-16">
+          <label class="block" for="first-name">First Name</label>
+          <input id="first-name" type="text" class="profile" value="{{first_name}}" readonly autocomplete="given-name" />
+          <div id="err-fname" class="errors-in flex align-center just-center"></div>
+        </div>
+        <div class="w-100">
+          <label class="block" for="last-name">Last Name</label>
+          <input id="last-name" type="text" class="profile" value="{{last_name}}" readonly autocomplete="family-name"/>
+          <div id="err-lname" class="errors-in flex align-center just-center"></div>
+        </div>
+      </div>
+      <div class="flex w-100" >
+        <div class="w-100 mr-16">
+          <label class="block" for="phone">Phone</label>
+          <input id="phone" type="tel" class="profile" value="{{phone}}" placeholder="###-###-####" readonly autocomplete="tel" />
+          <div id="err-phone" class="errors-in flex align-center just-center"></div>
+        </div>
+        <div class="w-100">
+          <label class="block" for="mobile">Mobile</label>
+          <input id="mobile" type="tel" class="profile" value="{{mobile}}" placeholder="###-###-####" readonly />
+          <div id="err-mobile" class="errors-in flex align-center just-center"></div>
+        </div>
+      </div>
+      <div class="flex w-100" >
+        <div class="w-100 mr-16">
+          <label class="block" for="country">Country</label>
+          <select id="country" name="country" class="profile" data-value="{{country}}" autocomplete="off" disabled >
+            <option value="" class="profile c-666">-- Please select a country --</option>
+            {% for c in countries %}
+              <option class="profile" value="{{c}}" 
+                      {% if c == country %}selected{% endif %}>
+                {{c}}
+              </option>
+            {% endfor %}
+          </select>
+          <div id="err-country" class="errors-in flex align-center just-center"></div>
+        </div>
+        <div class="w-100">
+          <label class="block" for="state">State/Region</label>
+          {% if country is defined and country | length == 0 %}
+          <select id="state" name="state" class="profile" data-value="{{state}}" disabled >
+            <option value="">--Please choose a country first--</option>
+          </select>
+          {% else %}
+          <select id="state" name="state" class="profile" data-value="{{state}}" disabled >
+          {% for s in states %}
+            <option class="profile" value="{{s}}" 
+                    {% if s == state %}selected{% endif %}>
+              {{s}}
+            </option>
+          {% endfor %}
+          </select>
+          {% endif %}
+          <div id="err-state" class="errors-in flex align-center just-center"></div>
+        </div>
+      </div>
+      <div class="flex w-100" >
+        <div class="w-50 mr-16">
+          <label class="block" for="city">City</label>
+          <input id="city" type="text" class="profile" value="{{city}}" readonly />
+          <div id="err-city" class="errors-in flex align-center just-center"></div>
+        </div>
+        <div class="w-50">
+          <div id="status" class="block hidden">Submission Status</div>
+          <button id="profile-edit" type="text" class="edit-profile" >Edit profile</button>
+          <div id="err-edit" class="errors-in flex align-center just-center"></div>
+        </div>
+      </div>
+
+      <div class="flex w-100 mt-24" >
+        <div class="w-50 save-cont mr-16">
+          <div class="block hidden">Hidden</div>
+          <button id="profile-save" type="text" class="submit-profile hidden" disabled >Save</button>
+          <div id="err-save" class="errors-in flex align-center just-center"></div>
+        </div>
+        <div class="w-50 reset-cont">
+          <div class="block hidden">Hidden</div>
+          <button id="profile-reset" type="text" class="reset-profile hidden" disabled >Reset profile</button>
+          <div id="err-reset" class="errors-in flex align-center just-center"></div>
+        </div>
+      </div>
+    </form>
+{% endblock content %}

@@ -1,0 +1,27 @@
+services:
+
+  psql_bp:
+    image: postgres:latest
+    # restart: unless-stopped
+    environment:
+      POSTGRES_DB: hudai  
+      POSTGRES_USER: hudai
+      POSTGRES_PASSWORD: hudai
+    ports:
+      - "5432:5432"
+    volumes:
+      - psql_volume_bp:/var/lib/postgresql/18/main
+
+  # Redis - Simple instance for session storage
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+
+volumes:
+  redis-data:
+  psql_volume_bp:
+

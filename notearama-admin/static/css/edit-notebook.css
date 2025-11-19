@@ -1,0 +1,63 @@
+
+
+.feature {
+  min-width: 120px;
+  height: 40px;
+
+  padding: 8px 16px;
+
+  border-radius: 20px;
+
+  background-color: #096a2e;
+
+  margin-right: 16px;
+
+  transition: all 0.2s ease-in-out;
+}
+
+.feature:hover {
+  background-color: #06471f;
+}
+
+.delete-nb {
+  min-width: 120px;
+  height: 40px;
+
+  padding: 8px 16px;
+
+  border-radius: 20px;
+
+  background-color: #C41E3A;
+
+  transition: all 0.2s ease-in-out;
+}
+
+.delete-nb:hover {
+  background-color: #9e192f;
+}
+
+.label-checkbox-featured {
+  font-size: 18px;
+  font-weight: 600;
+
+  margin-right: 8px;
+}
+
+.category-nb {
+  min-width: 120px;
+  height: 40px;
+
+  padding: 8px 16px;
+
+  border-radius: 20px;
+
+  background-color: #eba54a;
+
+  margin-right: 16px;
+
+  transition: all 0.2s ease-in-out;
+}
+
+.category-nb:hover {
+  background-color: #d89742;
+}

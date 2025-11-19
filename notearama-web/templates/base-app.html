@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" id="html" class="ez-bc">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Notearama | Discover. Create. Connect.{% endblock title %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  {% block scripts %}
+  <script type="module" src="/static/scripts/auth.js?v=2"></script>
+  <script type="module" src="/static/scripts/header.js?v=6"></script>
+  {% endblock scripts %}
+  
+  {% block favicons %}
+  <link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg" />
+  <link rel="icon" type="image/png" href="/static/icons/android-chrome-192x192.png" sizes="192x192" />
+  <link rel="icon" type="image/png" href="/static/icons/android-chrome-512x512.png" sizes="512x512" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon-16x16.png" sizes="16x16" />
+  <link rel="icon" type="image/png" href="/static/icons/favicon-32x32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/static/icons/site.webmanifest" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+  {% endblock favicons %}
+  
+  {% block stylesheets %}
+  <link rel="stylesheet" href="/static/css/fonts.css" />
+  <link rel="stylesheet" href="/static/css/base.css?v=0" />
+  <link rel="stylesheet" href="/static/css/header.css?v=0" />
+  <link rel="stylesheet" href="/static/css/nav.css?v=0" />
+  <link rel="stylesheet" href="/static/css/footer-cookies.css?v=0" />
+  <link rel="stylesheet" href="/static/css/utility.css?v=0" />
+  {% endblock stylesheets %}
+  
+  {% block extra_css %}{% endblock extra_css %}
+  <link rel="canonical" href="https://app.notearama.com/" />
+</head>
+<body id="body" class="ez03">
+  {% include "partials/header.html" %}
+  {% include "partials/nav.html" %}
+  
+  <div class="content-wrap">
+    {% block content %}{% endblock content %}
+  </div>
+  
+  {% include "partials/cookie-policy.html" %}
+  {% include "partials/footer.html" %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n      INSERT INTO sitemaps (user_id, sitemap, last_updated)\n      VALUES ($1, $2, $3)\n      ON CONFLICT (user_id) DO UPDATE\n      SET sitemap = EXCLUDED.sitemap,\n          last_updated = EXCLUDED.last_updated\n      ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Timestamp"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cd4f50f683bdc946bc72a8fb2599dd8b3bf614c8b5d513bc807db4a3c76de206"
+}
